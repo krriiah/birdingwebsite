@@ -147,6 +147,8 @@ PHOTOS = {
     #   glossy-ibis-2 00958 · oriental-darter 00971 · purple-rumped-sunbird-3 00994 · medium-egret-2 01016
     "bald-eagle": ["bald-eagle.jpg", "bald-eagle-2.jpg"],
     "eastern-cattle-egret": ["eastern-cattle-egret.jpg"],   # DSC00923
+    # DSC00761, 00737, 00719
+    "purple-sunbird": ["purple-sunbird.jpg", "purple-sunbird-2.jpg", "purple-sunbird-3.jpg"],
     "little-grebe": ["little-grebe.jpg"],
     "little-cormorant": ["little-cormorant.jpg", "little-cormorant-2.jpg"],
     "gray-heron": ["gray-heron.jpg"],
@@ -240,6 +242,7 @@ HOME_HIDE_PHOTOS = [
     "gray-headed-swamphen-4.jpg", "house-crow.jpg", "glossy-ibis.jpg", "glossy-ibis-2.jpg",
     "little-grebe.jpg", "white-throated-kingfisher-4.jpg", "red-wattled-lapwing-2.jpg",
     "white-throated-kingfisher-2.jpg",   # the horizontal one; the vertical (-3) stays
+    "purple-sunbird-2.jpg", "purple-sunbird-3.jpg",   # the main one shows instead
     "brahminy-kite-4.jpg",        # half a second after -3
 ]
 
