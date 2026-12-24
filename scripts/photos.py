@@ -26,7 +26,7 @@ The key is the species slug — the same one in the page's URL
 """
 
 PHOTOS = {
-    "northern-cardinal": ["northern-cardinal-4.jpg", "northern-cardinal.jpg", "northern-cardinal-2.jpg"],
+    "northern-cardinal": ["northern-cardinal.jpg", "northern-cardinal-2.jpg"],
     "ruby-throated-hummingbird": ["ruby-throated-hummingbird-flight.jpg",
                                  "ruby-throated-hummingbird-flower.jpg", "ruby-throated-hummingbird-perched.jpg"],
     "american-robin": ["american-robin-4.jpg", "american-robin-3.jpg", "american-robin-2.jpg", "american-robin-5.jpg"],
@@ -237,7 +237,6 @@ HOME_PINNED = [
 # here to keep a different part: 0 keeps the top, 50 the middle, 100 the bottom.
 # A new tall main photo that comes out with the bird cut off just needs a line here.
 TILE_FOCUS = {
-    "northern-cardinal-4.jpg": 10,
     "american-robin-4.jpg": 40,
     "american-black-duck.jpg": 65,
     "spotted-owlet-2.jpg": 40,
