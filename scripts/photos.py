@@ -149,6 +149,7 @@ PHOTOS = {
     "eastern-cattle-egret": ["eastern-cattle-egret.jpg"],   # DSC00923
     # DSC00761, 00737, 00719
     "purple-sunbird": ["purple-sunbird.jpg", "purple-sunbird-2.jpg", "purple-sunbird-3.jpg"],
+    "house-finch": ["house-finch.jpg"],   # DSC00430, PSU Arboretum, 8 Dec
     "little-grebe": ["little-grebe.jpg"],
     "little-cormorant": ["little-cormorant.jpg", "little-cormorant-2.jpg"],
     "gray-heron": ["gray-heron.jpg"],

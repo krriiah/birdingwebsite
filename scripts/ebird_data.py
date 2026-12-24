@@ -229,6 +229,8 @@ FAMILIES = [
          [("2026-05-24", "Valley School", 1)]),
     ]),
     ("New World Sparrows & Finches", [
+        ("house-finch", "House Finch", "Haemorhous mexicanus",
+         [("2026-12-08", "PSU Arboretum", 1)]),
         ("american-goldfinch", "American Goldfinch", "Spinus tristis",
          [("2026-11-01", "Sapsucker Woods", 3), ("2026-10-31", "Sapsucker Woods", 2), ("2026-10-31", "Sapsucker Woods", 2), ("2026-10-21", "PSU Arboretum", 1), ("2026-10-18", "PSU Arboretum", 2), ("2026-10-05", "PSU Arboretum", 5), ("2026-09-14", "PSU Arboretum", 6), ("2026-09-06", "PSU Arboretum", 6), ("2026-09-05", "PSU Arboretum", 4), ("2026-08-29", "PSU Arboretum", 5), ("2026-08-23", "PSU Arboretum", 8), ("2026-08-17", "PSU Arboretum", 6)]),
         ("chipping-sparrow", "Chipping Sparrow", "Spizella passerina",
@@ -251,7 +253,7 @@ FAMILIES = [
 ]
 
 PATCHES = [
-    ("PSU Arboretum", 65),
+    ("PSU Arboretum", 66),
     ("Sapsucker Woods", 61),
     ("Saul Kere", 53),
     ("Devarabisana Halli Lake", 37),

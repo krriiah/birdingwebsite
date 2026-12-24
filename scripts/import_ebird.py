@@ -57,7 +57,7 @@ GROUPS = {
     "Starlings, Mynas & Thrushes": ["European Starling", "Common Myna", "Gray Catbird", "Eastern Bluebird",
                                      "American Robin", "Oriental Magpie-Robin", "Pied Bushchat"],
     "Sparrows, Wagtails & Waxwings": ["House Sparrow", "White-browed Wagtail", "Cedar Waxwing"],
-    "New World Sparrows & Finches": ["American Goldfinch", "Song Sparrow", "Chipping Sparrow", "White-throated Sparrow"],
+    "New World Sparrows & Finches": ["House Finch", "American Goldfinch", "Song Sparrow", "Chipping Sparrow", "White-throated Sparrow"],
     "Cardinals & Blackbirds": ["Northern Cardinal", "Red-winged Blackbird", "Rusty Blackbird", "Common Grackle"],
     "Sunbirds, Flowerpeckers & Munias": ["Pale-billed Flowerpecker", "Purple-rumped Sunbird", "Purple Sunbird", "Loten's Sunbird",
                                           "Scaly-breasted Munia", "White-rumped Munia"],
@@ -77,6 +77,7 @@ MERGE_TO_BASE = {
 EXTRA_SIGHTINGS = [
     ("Eastern Cattle-Egret", "Ardea coromanda", 7790, "2026-12-24", "Kasavanahalli Kere", 1),   # DSC00923
     ("Purple Sunbird", "Cinnyris asiaticus", 30617.5, "2026-12-22", "Devarabisana Halli Lake", 1),   # DSC00761
+    ("House Finch", "Haemorhous mexicanus", 32861.0, "2026-12-08", "PSU Arboretum", 1),   # DSC00430
 ]
 
 # Verbose eBird hotspot names get a friendlier display name. Anything not
