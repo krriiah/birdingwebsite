@@ -40,7 +40,7 @@ GROUPS = {
     "Storks": ["Asian Openbill", "Painted Stork"],
     "Cormorants & Darters": ["Oriental Darter", "Little Cormorant", "Great Cormorant", "Indian Cormorant"],
     "Herons, Egrets & Ibis": ["Little Egret", "Indian Pond-Heron", "Medium Egret", "Purple Heron", "Black-headed Ibis",
-                             "Glossy Ibis", "Gray Heron"],
+                             "Glossy Ibis", "Gray Heron", "Eastern Cattle-Egret"],
     "Raptors & Owls": ["Turkey Vulture", "Black-winged Kite", "Shikra", "Cooper's Hawk", "Red-tailed Hawk", "Black Kite",
                        "Brahminy Kite", "Bald Eagle", "Spotted Owlet"],
     "Bee-eaters, Kingfishers, Hornbills & Barbets": ["Indian Gray Hornbill", "Asian Green Bee-eater",
@@ -68,6 +68,15 @@ GROUPS = {
 MERGE_TO_BASE = {
     "Rock Pigeon (Feral Pigeon)": "Rock Pigeon",
 }
+
+# Sightings that aren't in the eBird export: birds Krish photographed and named
+# but hasn't logged. They're added on every import, so a new export doesn't wipe
+# them. Once the same bird on the same day is in the export, the entry here is
+# skipped automatically (and can be deleted).
+# (common name, scientific name, eBird taxonomic order, date, location, count)
+EXTRA_SIGHTINGS = [
+    ("Eastern Cattle-Egret", "Ardea coromanda", 7790, "2026-12-24", "Kasavanahalli Kere", 1),   # DSC00923
+]
 
 # Verbose eBird hotspot names get a friendlier display name. Anything not
 # listed here is used exactly as eBird has it — still accurate, just longer.
@@ -106,6 +115,13 @@ def main():
         loc = LOC_SHORT.get(r["Location"], r["Location"])
         count = int(r["Count"]) if r["Count"].isdigit() else 1
         d["sightings"].append((r["Date"], loc, count))
+
+    for cn, sci, order, day, loc, count in EXTRA_SIGHTINGS:
+        d = species.setdefault(cn, {"sci": sci, "order": float(order), "sightings": []})
+        if any(s[0] == day for s in d["sightings"]):
+            print("Note: %s on %s is in the export now; its EXTRA_SIGHTINGS line can go." % (cn, day))
+        else:
+            d["sightings"].append((day, loc, count))
 
     grouped = {name: group for group, names in GROUPS.items() for name in names}
     unmapped = sorted(set(species) - set(grouped))
