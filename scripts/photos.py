@@ -51,7 +51,7 @@ PHOTOS = {
     "black-drongo": ["black-drongo.jpg", "black-drongo-2.jpg", "black-drongo-3.jpg"],
     "common-myna": "common-myna.jpg",
     "great-cormorant": "great-cormorant.jpg",
-    "purple-rumped-sunbird": ["purple-rumped-sunbird.jpg", "purple-rumped-sunbird-2.jpg", "purple-rumped-sunbird-3.jpg"],
+    "purple-rumped-sunbird": ["purple-rumped-sunbird-3.jpg", "purple-rumped-sunbird.jpg", "purple-rumped-sunbird-2.jpg"],
 
     # Saul Kere, 17 May 2026 + Valley School / Aadarsh Palm Retreat, 24 May 2026
     # 1 = adult passing a berry to a begging juvenile; 2 = the pair again
@@ -103,8 +103,8 @@ PHOTOS = {
     "asian-green-bee-eater": ["asian-green-bee-eater.jpg", "asian-green-bee-eater-2.jpg",
                               "asian-green-bee-eater-3.jpg", "asian-green-bee-eater-4.jpg"],
     "black-winged-stilt": "black-winged-stilt.jpg",
-    "brahminy-kite": ["brahminy-kite.jpg", "brahminy-kite-2.jpg", "brahminy-kite-3.jpg", "brahminy-kite-4.jpg", "brahminy-kite-5.jpg"],
-    "eurasian-coot": ["eurasian-coot.jpg", "eurasian-coot-2.jpg"],
+    "brahminy-kite": ["brahminy-kite-3.jpg", "brahminy-kite.jpg", "brahminy-kite-2.jpg", "brahminy-kite-4.jpg", "brahminy-kite-5.jpg"],
+    "eurasian-coot": ["eurasian-coot-2.jpg", "eurasian-coot.jpg"],
     "greater-coucal": ["greater-coucal.jpg", "greater-coucal-2.jpg"],
     "medium-egret": ["medium-egret.jpg", "medium-egret-2.jpg"],
     "asian-openbill": ["asian-openbill.jpg", "asian-openbill-2.jpg", "asian-openbill-3.jpg"],
@@ -112,7 +112,7 @@ PHOTOS = {
     "scaly-breasted-munia": "scaly-breasted-munia.jpg",
     "indian-spot-billed-duck": ["indian-spot-billed-duck.jpg", "indian-spot-billed-duck-2.jpg"],
     "white-breasted-waterhen": "white-breasted-waterhen.jpg",
-    "white-throated-kingfisher": ["white-throated-kingfisher.jpg", "white-throated-kingfisher-2.jpg", "white-throated-kingfisher-3.jpg", "white-throated-kingfisher-4.jpg"],
+    "white-throated-kingfisher": ["white-throated-kingfisher-2.jpg", "white-throated-kingfisher.jpg", "white-throated-kingfisher-3.jpg", "white-throated-kingfisher-4.jpg"],
 
     # October 2026 — Sony a6700. PSU Arboretum, 21-25 Oct (~/Desktop/oct), and Sapsucker
     # Woods, Ithaca, 30-31 Oct (~/Desktop/ithaca 1). The new perched Red-tailed Hawk (25 Oct)
@@ -246,12 +246,7 @@ HOME_HIDE_PHOTOS = [
 # for a while; empty the list to go back to pure newest-first. A pinned photo stays
 # up top until you take it out of this list, so new photos of that shape land
 # below it -- worth clearing now and then.
-HOME_PINNED = [
-    # 2 Nov: the tall photos from the lower half moved up top
-    "red-tailed-hawk-6.jpg",
-    "mallard-3.jpg",
-    "american-robin-4.jpg",
-]
+HOME_PINNED = []
 
 # On the Species page every bird's tile is the same wide shape, so a tall photo
 # gets trimmed top and bottom to fit (on that page only -- the bird's own page and
@@ -292,4 +287,5 @@ HOME_EXCLUDE = [
     "rusty-blackbird",
     "tufted-titmouse",
     "white-breasted-nuthatch",   # "for now", 8 Dec
+    "common-kingfisher",
 ]
