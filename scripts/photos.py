@@ -51,7 +51,7 @@ PHOTOS = {
     "black-drongo": ["black-drongo.jpg", "black-drongo-2.jpg", "black-drongo-3.jpg"],
     "common-myna": "common-myna.jpg",
     "great-cormorant": "great-cormorant.jpg",
-    "purple-rumped-sunbird": ["purple-rumped-sunbird.jpg", "purple-rumped-sunbird-2.jpg"],
+    "purple-rumped-sunbird": ["purple-rumped-sunbird.jpg", "purple-rumped-sunbird-2.jpg", "purple-rumped-sunbird-3.jpg"],
 
     # Saul Kere, 17 May 2026 + Valley School / Aadarsh Palm Retreat, 24 May 2026
     # 1 = adult passing a berry to a begging juvenile; 2 = the pair again
@@ -69,8 +69,8 @@ PHOTOS = {
     # Saul Kere, 22 May 2026 (the wider set)
     "black-kite": ["black-kite.jpg", "black-kite-3.jpg", "black-kite-2.jpg"],
     "gray-headed-swamphen": ["gray-headed-swamphen-3.jpg", "gray-headed-swamphen.jpg",
-                             "gray-headed-swamphen-2.jpg"],
-    "red-wattled-lapwing": "red-wattled-lapwing.jpg",
+                             "gray-headed-swamphen-2.jpg", "gray-headed-swamphen-4.jpg"],
+    "red-wattled-lapwing": ["red-wattled-lapwing.jpg", "red-wattled-lapwing-2.jpg"],
     "little-egret": "little-egret.jpg",
     "white-browed-wagtail": "white-browed-wagtail.jpg",
 
@@ -103,16 +103,16 @@ PHOTOS = {
     "asian-green-bee-eater": ["asian-green-bee-eater.jpg", "asian-green-bee-eater-2.jpg",
                               "asian-green-bee-eater-3.jpg", "asian-green-bee-eater-4.jpg"],
     "black-winged-stilt": "black-winged-stilt.jpg",
-    "brahminy-kite": ["brahminy-kite.jpg", "brahminy-kite-2.jpg"],
-    "eurasian-coot": "eurasian-coot.jpg",
+    "brahminy-kite": ["brahminy-kite.jpg", "brahminy-kite-2.jpg", "brahminy-kite-3.jpg", "brahminy-kite-4.jpg", "brahminy-kite-5.jpg"],
+    "eurasian-coot": ["eurasian-coot.jpg", "eurasian-coot-2.jpg"],
     "greater-coucal": ["greater-coucal.jpg", "greater-coucal-2.jpg"],
-    "medium-egret": "medium-egret.jpg",
+    "medium-egret": ["medium-egret.jpg", "medium-egret-2.jpg"],
     "asian-openbill": ["asian-openbill.jpg", "asian-openbill-2.jpg", "asian-openbill-3.jpg"],
     "painted-stork": ["painted-stork.jpg", "painted-stork-2.jpg"],
     "scaly-breasted-munia": "scaly-breasted-munia.jpg",
-    "indian-spot-billed-duck": "indian-spot-billed-duck.jpg",
+    "indian-spot-billed-duck": ["indian-spot-billed-duck.jpg", "indian-spot-billed-duck-2.jpg"],
     "white-breasted-waterhen": "white-breasted-waterhen.jpg",
-    "white-throated-kingfisher": "white-throated-kingfisher.jpg",
+    "white-throated-kingfisher": ["white-throated-kingfisher.jpg", "white-throated-kingfisher-2.jpg", "white-throated-kingfisher-3.jpg", "white-throated-kingfisher-4.jpg"],
 
     # October 2026 — Sony a6700. PSU Arboretum, 21-25 Oct (~/Desktop/oct), and Sapsucker
     # Woods, Ithaca, 30-31 Oct (~/Desktop/ithaca 1). The new perched Red-tailed Hawk (25 Oct)
@@ -134,6 +134,25 @@ PHOTOS = {
     "red-winged-blackbird": ["red-winged-blackbird.jpg", "red-winged-blackbird-2.jpg"],
     "rusty-blackbird": ["rusty-blackbird-crop.jpg", "rusty-blackbird.jpg"],
     "wood-duck": ["wood-duck-crop.jpg", "wood-duck-full.jpg"],
+    # November-December 2026 -- Sony a6700 (~/Desktop/august +/JPEG): Colyer Lake 3 Nov,
+    # Devarabisana Halli Lake 22 Dec, Kasavanahalli Kere 24 Dec. The camera was still on US
+    # time in India (10.5 hours behind), so its "21 Dec" / "23 Dec" are really the 22nd and
+    # 24th; photo_dates.json has the corrected dates. More of the batch sits behind the
+    # existing main photos of other birds above. DSC numbers:
+    #   bald-eagle 00280 · bald-eagle-2 00333 · red-wattled-lapwing-2 00511 · little-grebe 00568
+    #   indian-spot-billed-duck-2 00583 · white-throated-kingfisher-2 00911 · white-throated-kingfisher-3 00917 · white-throated-kingfisher-4 00605
+    #   brahminy-kite-3 00686 · brahminy-kite-4 00687 · brahminy-kite-5 00655 · little-cormorant 00816
+    #   little-cormorant-2 00860 · gray-heron 00836 · gray-headed-swamphen-4 00840 · eurasian-coot-2 00843
+    #   house-crow 00850 · common-kingfisher 00905 · common-kingfisher-2 00898 · glossy-ibis 00932
+    #   glossy-ibis-2 00958 · oriental-darter 00971 · purple-rumped-sunbird-3 00994 · medium-egret-2 01016
+    "bald-eagle": ["bald-eagle.jpg", "bald-eagle-2.jpg"],
+    "little-grebe": ["little-grebe.jpg"],
+    "little-cormorant": ["little-cormorant.jpg", "little-cormorant-2.jpg"],
+    "gray-heron": ["gray-heron.jpg"],
+    "house-crow": ["house-crow.jpg"],
+    "common-kingfisher": ["common-kingfisher.jpg", "common-kingfisher-2.jpg"],
+    "glossy-ibis": ["glossy-ibis.jpg", "glossy-ibis-2.jpg"],
+    "oriental-darter": ["oriental-darter.jpg"],
     # "-crop" files are closer crops you okayed (2 Nov) of a photo whose bird was small in the
     # frame; the full photo always follows on the bird's page. Only a main photo or a
     # homepage photo gets cropped -- the rest stay as you shot them.
@@ -216,6 +235,10 @@ HOME_HIDE_PHOTOS = [
     "american-goldfinch-seed.jpg", # the vertical one eating a seed on the sunflower
     "white-breasted-nuthatch.jpg", # upside down on the trunk
     "turkey-vulture-crop.jpg",     # (its full version is hidden above too)
+    # Dec 2026 batch: kept off so the strongest dozen show
+    "gray-headed-swamphen-4.jpg", "house-crow.jpg", "glossy-ibis.jpg", "glossy-ibis-2.jpg",
+    "little-grebe.jpg", "white-throated-kingfisher-4.jpg", "red-wattled-lapwing-2.jpg",
+    "brahminy-kite-4.jpg",        # half a second after -3
 ]
 
 # Photos to put at the TOP of the homepage regardless of date, in this order (each
