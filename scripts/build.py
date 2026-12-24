@@ -726,6 +726,10 @@ def prune():
 # ---------------------------------------------------------------------------
 
 NAV_ITEMS = [("/", "Home"), ("/species.html", "Species"), ("/notes.html", "Blog"), ("/about.html", "About")]
+# The blog stays hidden (no menu link, no page) until there is a post in field-notes/;
+# it comes back by itself on the first build that finds one.
+if not NOTES:
+    NAV_ITEMS = [item for item in NAV_ITEMS if item[0] != "/notes.html"]
 
 LIGHTBOX_HTML = """
 <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -1135,17 +1139,7 @@ def build_species_detail():
 
 def build_notes_index():
     if not NOTES:
-        body = """
-<section class="page-head wrap-bare">
-  <div class="kicker">Blog</div>
-  <h1>Blog</h1>
-  <p>Nothing written up yet. This is going to pretty much just be a sneaky way
-  for me to add photos of things that are not birds, with some text attached.</p>
-</section>
-"""
-        write("notes.html", page("Blog — " + SITE_NAME,
-              "Blog — nothing written up yet.", "/notes.html", body, "/notes.html"))
-        return
+        return   # hidden until the first post -- see NAV_ITEMS
 
     notes_sorted = sorted(NOTES, key=lambda n: n["date"], reverse=True)
     years = sorted({n["date"][:4] for n in NOTES}, reverse=True)
@@ -1325,7 +1319,8 @@ def build_about():
   </figure>
   <div class="about-copy">
     <h1>amateur bird observer.</h1>
-    <p>%d species logged on eBird so far, split between Bengaluru, New York, and Pennsylvania. Species and sightings come from eBird, and photos are going up as soon as I stop being lazy and pop my SD card out of my camera. shoot me an email for any queries.</p>
+    <p>I'm Krish, an economics student at Penn State. %d species logged on eBird so far, split between Bengaluru, New York, and Pennsylvania. Sightings come from eBird, the photos are mine, and I add more whenever I remember to empty my SD card.</p>
+    <p>I built this site with AI, along with a private audiobook app that replaced my Kindle. Shoot me an email if you want to talk about birds or either of those.</p>
   </div>
 </div>
 <div class="two-col rule">
@@ -1368,7 +1363,7 @@ ROBOTS_TXT = "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE_URL
 def build_misc():
     write("robots.txt", ROBOTS_TXT)
 
-    urls = ["/", "/species.html", "/notes.html", "/about.html"]
+    urls = ["/", "/species.html"] + (["/notes.html"] if NOTES else []) + ["/about.html"]
     urls += ["/species/%s.html" % s["slug"] for s in SPECIES]
     urls += ["/notes/%s.html" % n["slug"] for n in NOTES]
     # lastmod: the day the site was last built, so search engines know to
@@ -1381,14 +1376,13 @@ def build_misc():
 <section class="page-head wrap-bare" style="text-align:left">
   <div class="kicker">404</div>
   <h1>Not on this patch.</h1>
-  <p>That page doesn't exist &mdash; try the species list or the blog.</p>
+  <p>That page doesn't exist &mdash; try the species list%s.</p>
   <div style="display:flex;gap:10px;margin-top:16px">
     <a class="btn btn-primary" href="/">Home</a>
-    <a class="btn btn-secondary" href="/species.html">Species</a>
-    <a class="btn btn-secondary" href="/notes.html">Blog</a>
+    <a class="btn btn-secondary" href="/species.html">Species</a>%s
   </div>
 </section>
-"""
+""" % ((" or the blog", '\n    <a class="btn btn-secondary" href="/notes.html">Blog</a>') if NOTES else ("", ""))
     write("404.html", page("Page not found — " + SITE_NAME, "This page could not be found.", "", body, "/404.html"))
 
 
