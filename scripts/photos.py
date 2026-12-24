@@ -92,7 +92,7 @@ PHOTOS = {
     #   robin DSC08031 · house sparrow DSC08010, DSC08017 · cardinal DSC07979 (6 Sep)
     #   hawk DSC08741 soaring, DSC08665 perched, DSC08666 taking off (5 Oct)
     "red-tailed-hawk": ["red-tailed-hawk-4.jpg", "red-tailed-hawk.jpg", "red-tailed-hawk-2.jpg", "red-tailed-hawk-3.jpg",
-                        "red-tailed-hawk-5.jpg", "red-tailed-hawk-6.jpg"],
+                        "red-tailed-hawk-6.jpg"],
 
     # 13 Aug 2026, an outing with no eBird checklist (~/Downloads/owie, DSC06960)
     "chipping-sparrow": "chipping-sparrow.jpg",
@@ -228,7 +228,6 @@ HOME_PINNED = [
     "red-tailed-hawk-6.jpg",
     "mallard-3.jpg",
     "american-robin-4.jpg",
-    "red-tailed-hawk-5.jpg",      # 8 Dec: hawk in flight, lit orange
 ]
 
 # On the Species page every bird's tile is the same wide shape, so a tall photo
