@@ -35,7 +35,7 @@ GROUPS = {
     "Cuckoos & Coucals": ["Greater Coucal", "Asian Koel"],
     "Swifts & Hummingbirds": ["Little Swift", "Asian Palm Swift", "Ruby-throated Hummingbird", "Rufous Hummingbird"],
     "Rails, Gallinules & Coots": ["Eurasian Coot", "Gray-headed Swamphen", "White-breasted Waterhen", "Eurasian Moorhen"],
-    "Shorebirds & Gulls": ["Black-winged Stilt", "Red-wattled Lapwing", "Laughing Gull", "Bronze-winged Jacana", "Common Sandpiper"],
+    "Shorebirds & Gulls": ["Black-winged Stilt", "Red-wattled Lapwing", "Laughing Gull", "Bronze-winged Jacana", "Common Sandpiper", "Wood Sandpiper"],
     "Grebes": ["Little Grebe"],
     "Storks": ["Asian Openbill", "Painted Stork"],
     "Cormorants & Darters": ["Oriental Darter", "Little Cormorant", "Great Cormorant", "Indian Cormorant"],
@@ -48,7 +48,7 @@ GROUPS = {
                                                       "Blue-tailed Bee-eater", "Pied Kingfisher", "Coppersmith Barbet"],
     "Woodpeckers": ["Red-bellied Woodpecker", "Downy Woodpecker", "White-naped Woodpecker"],
     "Parakeets": ["Rose-ringed Parakeet", "Plum-headed Parakeet"],
-    "Orioles, Ioras, Drongos & Shrikes": ["Indian Golden Oriole", "Common Iora", "Black Drongo", "Brown Shrike"],
+    "Orioles, Ioras, Drongos & Shrikes": ["Indian Golden Oriole", "Common Iora", "Black Drongo", "Ashy Drongo", "Brown Shrike"],
     "Crows & Jays": ["Blue Jay", "Rufous Treepie", "House Crow", "American Crow", "Large-billed Crow"],
     "Tits & Larks": ["Black-capped Chickadee", "Tufted Titmouse", "Asian Tit", "Jerdon's Bushlark"],
     "Swallows": ["Eastern Red-rumped Swallow"],
@@ -80,6 +80,10 @@ EXTRA_SIGHTINGS = [
     ("Eastern Cattle-Egret", "Ardea coromanda", 7790, "2026-12-24", "Kasavanahalli Kere", 1),   # DSC00923
     ("Purple Sunbird", "Cinnyris asiaticus", 30617.5, "2026-12-22", "Devarabisana Halli Lake", 1),   # DSC00761
     ("House Finch", "Haemorhous mexicanus", 32861.0, "2026-12-08", "PSU Arboretum", 1),   # DSC00430
+    # Krish confirmed both IDs from the photos (27 Dec). The order numbers are only
+    # approximate: they just place each bird next to its closest relative.
+    ("Wood Sandpiper", "Tringa glareola", 6180, "2026-12-25", "Mullur Kere", 1),   # DSC01370
+    ("Ashy Drongo", "Dicrurus leucophaeus", 20540, "2026-12-25", "Mullur Kere", 1),   # DSC01333
 ]
 
 # Verbose eBird hotspot names get a friendlier display name. Anything not

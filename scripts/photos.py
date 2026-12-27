@@ -46,9 +46,10 @@ PHOTOS = {
     "spotted-owlet": ["spotted-owlet-2.jpg", "spotted-owlet.jpg", "spotted-owlet-3.jpg"],
     "red-whiskered-bulbul": ["red-whiskered-bulbul.jpg", "red-whiskered-bulbul-2.jpg"],
     "indian-pond-heron": ["indian-pond-heron.jpg", "indian-pond-heron-2.jpg"],
-    "purple-heron": ["purple-heron.jpg", "purple-heron-2.jpg", "purple-heron-3.jpg"],
+    "purple-heron": ["purple-heron.jpg", "purple-heron-2.jpg", "purple-heron-3.jpg", "purple-heron-4.jpg"],
     "pied-bushchat": "pied-bushchat.jpg",
-    "black-drongo": ["black-drongo.jpg", "black-drongo-2.jpg", "black-drongo-3.jpg"],
+    "black-drongo": ["black-drongo-4.jpg", "black-drongo.jpg", "black-drongo-2.jpg",
+                     "black-drongo-3.jpg", "black-drongo-5.jpg"],
     "common-myna": "common-myna.jpg",
     "great-cormorant": "great-cormorant.jpg",
     "purple-rumped-sunbird": ["purple-rumped-sunbird-3.jpg", "purple-rumped-sunbird.jpg", "purple-rumped-sunbird-2.jpg"],
@@ -67,12 +68,12 @@ PHOTOS = {
     "red-vented-bulbul": "red-vented-bulbul.jpg",
 
     # Saul Kere, 22 May 2026 (the wider set)
-    "black-kite": ["black-kite.jpg", "black-kite-3.jpg", "black-kite-2.jpg"],
+    "black-kite": ["black-kite.jpg", "black-kite-3.jpg", "black-kite-2.jpg", "black-kite-4.jpg"],
     "gray-headed-swamphen": ["gray-headed-swamphen-3.jpg", "gray-headed-swamphen.jpg",
                              "gray-headed-swamphen-2.jpg", "gray-headed-swamphen-4.jpg"],
     "red-wattled-lapwing": ["red-wattled-lapwing.jpg", "red-wattled-lapwing-2.jpg"],
     "little-egret": "little-egret.jpg",
-    "white-browed-wagtail": "white-browed-wagtail.jpg",
+    "white-browed-wagtail": ["white-browed-wagtail-2.jpg", "white-browed-wagtail.jpg"],
 
     # Pennsylvania / New York, August 2026 — Sony a6700
     "european-starling": ["european-starling-crop.jpg", "european-starling-full.jpg",
@@ -110,8 +111,8 @@ PHOTOS = {
     "asian-openbill": ["asian-openbill.jpg", "asian-openbill-2.jpg", "asian-openbill-3.jpg"],
     "painted-stork": ["painted-stork.jpg", "painted-stork-2.jpg"],
     "scaly-breasted-munia": "scaly-breasted-munia.jpg",
-    "indian-spot-billed-duck": ["indian-spot-billed-duck.jpg", "indian-spot-billed-duck-2.jpg"],
-    "white-breasted-waterhen": "white-breasted-waterhen.jpg",
+    "indian-spot-billed-duck": ["indian-spot-billed-duck.jpg", "indian-spot-billed-duck-2.jpg", "indian-spot-billed-duck-3.jpg"],
+    "white-breasted-waterhen": ["white-breasted-waterhen.jpg", "white-breasted-waterhen-2.jpg"],
     "white-throated-kingfisher": ["white-throated-kingfisher-2.jpg", "white-throated-kingfisher.jpg", "white-throated-kingfisher-3.jpg", "white-throated-kingfisher-4.jpg"],
 
     # October 2026 — Sony a6700. PSU Arboretum, 21-25 Oct (~/Desktop/oct), and Sapsucker
@@ -146,17 +147,36 @@ PHOTOS = {
     #   house-crow 00850 · common-kingfisher 00905 · common-kingfisher-2 00898 · glossy-ibis 00932
     #   glossy-ibis-2 00958 · oriental-darter 00971 · purple-rumped-sunbird-3 00994 · medium-egret-2 01016
     "bald-eagle": ["bald-eagle.jpg", "bald-eagle-2.jpg"],
-    "eastern-cattle-egret": ["eastern-cattle-egret.jpg"],   # DSC00923
+    "eastern-cattle-egret": ["eastern-cattle-egret.jpg"],   # DSC00923. NOT DSC01038 (taking off): kept off the site for a competition
     # DSC00761, 00737, 00719
     "purple-sunbird": ["purple-sunbird.jpg", "purple-sunbird-2.jpg", "purple-sunbird-3.jpg"],
     "house-finch": ["house-finch.jpg"],   # DSC00430, PSU Arboretum, 8 Dec
-    "little-grebe": ["little-grebe.jpg"],
+    "little-grebe": ["little-grebe-2.jpg", "little-grebe.jpg", "little-grebe-3.jpg"],
     "little-cormorant": ["little-cormorant.jpg", "little-cormorant-2.jpg"],
     "gray-heron": ["gray-heron.jpg"],
     "house-crow": ["house-crow.jpg"],
     "common-kingfisher": ["common-kingfisher.jpg", "common-kingfisher-2.jpg"],
-    "glossy-ibis": ["glossy-ibis.jpg", "glossy-ibis-2.jpg"],
+    "glossy-ibis": ["glossy-ibis.jpg", "glossy-ibis-2.jpg", "glossy-ibis-3.jpg"],
     "oriental-darter": ["oriental-darter.jpg"],
+    # 24 Dec evening (Saul Kere) and 25 Dec 2026 (Mullur Kere) -- Sony a6700, from ~/photo picks.
+    # DSC numbers: bronze-winged-jacana 01054 · pied-kingfisher 01124 · chestnut-tailed-starling 01238 · white-naped-woodpecker 01286 · white-naped-woodpecker-2 01318 · white-naped-woodpecker-3 01299 · coppersmith-barbet 01352 · coppersmith-barbet-2 01407 · jungle-myna 01383
+    #   western-marsh-harrier 01498 · western-marsh-harrier-2 01494 · western-marsh-harrier-3 01482 · lesser-whistling-duck 01640 · garganey 01647 · northern-shoveler 01623 · northern-shoveler-2 01581
+    #   purple-heron-4 01051 · black-drongo-4 01122 · black-drongo-5 01659 · white-breasted-waterhen-2 01134 · white-browed-wagtail-2 01209 · little-grebe-2 01536 · little-grebe-3 01523 · indian-spot-billed-duck-3 01638 · black-kite-4 01616
+    "wood-sandpiper": ["wood-sandpiper.jpg"],   # DSC01370
+    "ashy-drongo": ["ashy-drongo.jpg"],   # DSC01333; glossy-ibis-3 is DSC01125
+    "bronze-winged-jacana": ["bronze-winged-jacana.jpg"],
+    "pied-kingfisher": ["pied-kingfisher.jpg"],   # distant; swap if a better one turns up
+    "chestnut-tailed-starling": ["chestnut-tailed-starling.jpg"],
+    "white-naped-woodpecker": ["white-naped-woodpecker.jpg", "white-naped-woodpecker-2.jpg",
+                               "white-naped-woodpecker-3.jpg"],
+    "coppersmith-barbet": ["coppersmith-barbet-crop.jpg", "coppersmith-barbet.jpg", "coppersmith-barbet-2.jpg"],
+    "jungle-myna": ["jungle-myna.jpg"],
+    "western-marsh-harrier": ["western-marsh-harrier.jpg", "western-marsh-harrier-2.jpg",
+                              "western-marsh-harrier-3.jpg"],
+    "lesser-whistling-duck": ["lesser-whistling-duck.jpg"],
+    "garganey": ["garganey.jpg"],
+    "northern-shoveler": ["northern-shoveler.jpg", "northern-shoveler-2.jpg"],
+
     # "-crop" files are closer crops you okayed (2 Nov) of a photo whose bird was small in the
     # frame; the full photo always follows on the bird's page. Only a main photo or a
     # homepage photo gets cropped -- the rest stay as you shot them.
@@ -283,6 +303,16 @@ HOME_HIDE_PHOTOS = [
     "white-throated-kingfisher-2.jpg",   # the horizontal one; the vertical (-3) stays
     "purple-sunbird-2.jpg", "purple-sunbird-3.jpg",   # the main one shows instead
     "brahminy-kite-4.jpg",        # half a second after -3
+    # 24-25 Dec batch: small or busy ones kept to the birds' own pages
+    "pied-kingfisher.jpg", "white-breasted-waterhen-2.jpg", "northern-shoveler-2.jpg",
+    "white-naped-woodpecker-2.jpg", "white-naped-woodpecker-3.jpg", "black-drongo-5.jpg",
+    "western-marsh-harrier-2.jpg", "western-marsh-harrier-3.jpg", "coppersmith-barbet-2.jpg",
+    "little-grebe-3.jpg", "purple-heron-4.jpg",
+    "white-browed-wagtail.jpg",    # the old one on the ground; the new main one can show
+    "red-bellied-woodpecker.jpg",  # the vertical one, 27 Dec
+    "chestnut-tailed-starling.jpg", "garganey.jpg", "lesser-whistling-duck.jpg",   # 27 Dec
+    "coppersmith-barbet.jpg",     # its crop shows instead
+    "white-naped-woodpecker.jpg",
 ]
 
 # Photos to put at the TOP of the homepage regardless of date, in this order (each
@@ -290,7 +320,7 @@ HOME_HIDE_PHOTOS = [
 # for a while; empty the list to go back to pure newest-first. A pinned photo stays
 # up top until you take it out of this list, so new photos of that shape land
 # below it -- worth clearing now and then.
-HOME_PINNED = []
+HOME_PINNED = ["little-cormorant.jpg", "eurasian-coot-2.jpg", "purple-sunbird.jpg"]   # 27 Dec: the two with lilies, and the sunbird
 
 # On the Species page every bird's tile is the same wide shape, so a tall photo
 # gets trimmed top and bottom to fit (on that page only -- the bird's own page and
@@ -324,7 +354,6 @@ HOME_EXCLUDE = [
     "shikra",
     "jerdons-bushlark",
     "pied-bushchat",
-    "white-browed-wagtail",
     "song-sparrow",
     "red-whiskered-bulbul",
     "wood-duck",
