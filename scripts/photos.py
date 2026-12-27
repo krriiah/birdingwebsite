@@ -45,14 +45,14 @@ PHOTOS = {
     "rufous-treepie": ["rufous-treepie.jpg", "rufous-treepie-2.jpg"],
     "spotted-owlet": ["spotted-owlet-2.jpg", "spotted-owlet.jpg", "spotted-owlet-3.jpg"],
     "red-whiskered-bulbul": ["red-whiskered-bulbul.jpg", "red-whiskered-bulbul-2.jpg"],
-    "indian-pond-heron": ["indian-pond-heron.jpg", "indian-pond-heron-2.jpg"],
+    "indian-pond-heron": ["indian-pond-heron.jpg", "indian-pond-heron-2.jpg", "indian-pond-heron-3.jpg"],
     "purple-heron": ["purple-heron.jpg", "purple-heron-2.jpg", "purple-heron-3.jpg", "purple-heron-4.jpg"],
     "pied-bushchat": "pied-bushchat.jpg",
     "black-drongo": ["black-drongo-4.jpg", "black-drongo.jpg", "black-drongo-2.jpg",
-                     "black-drongo-3.jpg", "black-drongo-5.jpg"],
+                     "black-drongo-3.jpg", "black-drongo-5.jpg", "black-drongo-6.jpg"],
     "common-myna": "common-myna.jpg",
     "great-cormorant": "great-cormorant.jpg",
-    "purple-rumped-sunbird": ["purple-rumped-sunbird-3.jpg", "purple-rumped-sunbird.jpg", "purple-rumped-sunbird-2.jpg"],
+    "purple-rumped-sunbird": ["purple-rumped-sunbird-3.jpg", "purple-rumped-sunbird.jpg", "purple-rumped-sunbird-2.jpg", "purple-rumped-sunbird-4.jpg"],
 
     # Saul Kere, 17 May 2026 + Valley School / Aadarsh Palm Retreat, 24 May 2026
     # 1 = adult passing a berry to a begging juvenile; 2 = the pair again
@@ -60,7 +60,7 @@ PHOTOS = {
                              "white-cheeked-barbet-3.jpg", "white-cheeked-barbet-4.jpg"],
     "rose-ringed-parakeet": ["rose-ringed-parakeet.jpg", "rose-ringed-parakeet-2.jpg",
                              "rose-ringed-parakeet-3.jpg"],
-    "spotted-dove": "spotted-dove.jpg",
+    "spotted-dove": ["spotted-dove.jpg", "spotted-dove-2.jpg", "spotted-dove-3.jpg"],
     "oriental-magpie-robin": "oriental-magpie-robin.jpg",
     "black-winged-kite": ["black-winged-kite.jpg", "black-winged-kite-2.jpg"],
     "shikra": ["shikra.jpg", "shikra-2.jpg", "shikra-3.jpg"],
@@ -153,11 +153,11 @@ PHOTOS = {
     "house-finch": ["house-finch.jpg"],   # DSC00430, PSU Arboretum, 8 Dec
     "little-grebe": ["little-grebe-2.jpg", "little-grebe.jpg", "little-grebe-3.jpg"],
     "little-cormorant": ["little-cormorant.jpg", "little-cormorant-2.jpg"],
-    "gray-heron": ["gray-heron.jpg"],
+    "gray-heron": ["gray-heron.jpg", "gray-heron-2.jpg"],
     "house-crow": ["house-crow.jpg"],
-    "common-kingfisher": ["common-kingfisher.jpg", "common-kingfisher-2.jpg",
+    "common-kingfisher": ["common-kingfisher-3.jpg", "common-kingfisher.jpg", "common-kingfisher-2.jpg",
         # 26 Dec evening: on the lilies DSC01837, 01714, 01786, 01798; by the fountain 01679
-        "common-kingfisher-3.jpg", "common-kingfisher-4.jpg", "common-kingfisher-5.jpg",
+        "common-kingfisher-4.jpg", "common-kingfisher-5.jpg",
         "common-kingfisher-6.jpg", "common-kingfisher-7.jpg"],
     "glossy-ibis": ["glossy-ibis.jpg", "glossy-ibis-2.jpg", "glossy-ibis-3.jpg"],
     "oriental-darter": ["oriental-darter.jpg"],
@@ -167,8 +167,13 @@ PHOTOS = {
     #   purple-heron-4 01051 · black-drongo-4 01122 · black-drongo-5 01659 · white-breasted-waterhen-2 01134 · white-browed-wagtail-2 01209 · little-grebe-2 01536 · little-grebe-3 01523 · indian-spot-billed-duck-3 01638 · black-kite-4 01616
     "wood-sandpiper": ["wood-sandpiper.jpg"],   # DSC01370
     "ashy-drongo": ["ashy-drongo.jpg"],   # DSC01333; glossy-ibis-3 is DSC01125
-    "bronze-winged-jacana": ["bronze-winged-jacana.jpg"],
-    "pied-kingfisher": ["pied-kingfisher.jpg"],   # distant; swap if a better one turns up
+    # 27 Dec 2026, Saul Kere: bronze-winged-jacana-2 02219 · indian-golden-oriole 02008 · indian-golden-oriole-2 01985 · blue-tailed-bee-eater 01943 · indian-pond-heron-3 01964 · gray-wagtail 02191 · brown-shrike 02117 · pied-kingfisher-2 02226 · spotted-dove-2 02069 · spotted-dove-3 02096 · gray-heron-2 02111 · black-drongo-6 01861 · purple-rumped-sunbird-4 02220
+    "indian-golden-oriole": ["indian-golden-oriole.jpg", "indian-golden-oriole-2.jpg"],
+    "blue-tailed-bee-eater": ["blue-tailed-bee-eater.jpg"],
+    "gray-wagtail": ["gray-wagtail.jpg"],
+    "brown-shrike": ["brown-shrike.jpg"],
+    "bronze-winged-jacana": ["bronze-winged-jacana.jpg", "bronze-winged-jacana-2.jpg"],
+    "pied-kingfisher": ["pied-kingfisher.jpg", "pied-kingfisher-2.jpg"],   # distant; swap if a better one turns up
     "chestnut-tailed-starling": ["chestnut-tailed-starling.jpg"],
     "white-naped-woodpecker": ["white-naped-woodpecker.jpg", "white-naped-woodpecker-2.jpg",
                                "white-naped-woodpecker-3.jpg"],
@@ -221,6 +226,9 @@ PHOTO_TAGS = {
     "common-kingfisher-5.jpg": "female",
     "common-kingfisher-6.jpg": "female",
     "common-kingfisher-7.jpg": "male",
+    "purple-rumped-sunbird-4.jpg": "male",
+    "indian-golden-oriole.jpg": "male",
+    "indian-golden-oriole-2.jpg": "male",
     "mallard.jpg": "male and female",
     "mallard-2.jpg": "male and female",
     "mallard-3.jpg": "male and female",
@@ -321,6 +329,13 @@ HOME_HIDE_PHOTOS = [
     "chestnut-tailed-starling.jpg", "garganey.jpg", "lesser-whistling-duck.jpg",   # 27 Dec
     "coppersmith-barbet.jpg",     # its crop shows instead
     "white-naped-woodpecker.jpg",
+    # only the main lily shot (-3) of the kingfisher shows
+    "common-kingfisher.jpg", "common-kingfisher-2.jpg", "common-kingfisher-4.jpg",
+    "common-kingfisher-5.jpg", "common-kingfisher-6.jpg", "common-kingfisher-7.jpg",
+    # 27 Dec: extra or smaller ones kept to the birds' own pages
+    "bronze-winged-jacana.jpg", "indian-golden-oriole-2.jpg", "pied-kingfisher-2.jpg",
+    "gray-heron-2.jpg", "black-drongo-6.jpg", "purple-rumped-sunbird-4.jpg",
+    "brown-shrike.jpg",
     "red-wattled-lapwing-3.jpg",   # the pair on the rocks, 26 Dec
     "mallard-2.jpg",              # the swimming pair; the blue-wing one (-3) stays
 ]
@@ -370,5 +385,4 @@ HOME_EXCLUDE = [
     "rusty-blackbird",
     "tufted-titmouse",
     "white-breasted-nuthatch",   # "for now", 8 Dec
-    "common-kingfisher",
 ]
