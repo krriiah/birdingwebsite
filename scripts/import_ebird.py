@@ -51,7 +51,7 @@ GROUPS = {
     "Orioles, Ioras, Drongos & Shrikes": ["Indian Golden Oriole", "Common Iora", "Black Drongo", "Ashy Drongo", "Brown Shrike"],
     "Crows & Jays": ["Blue Jay", "Rufous Treepie", "House Crow", "American Crow", "Large-billed Crow"],
     "Tits & Larks": ["Black-capped Chickadee", "Tufted Titmouse", "Asian Tit", "Jerdon's Bushlark"],
-    "Swallows": ["Eastern Red-rumped Swallow"],
+    "Swallows": ["Barn Swallow", "Eastern Red-rumped Swallow"],
     "Bulbuls, Warblers & White-eyes": ["Common Tailorbird", "Ashy Prinia", "Red-whiskered Bulbul",
                                         "Red-vented Bulbul", "Indian White-eye", "Greenish Warbler"],
     "Nuthatches": ["White-breasted Nuthatch"],
@@ -86,6 +86,14 @@ EXTRA_SIGHTINGS = [
     ("Ashy Drongo", "Dicrurus leucophaeus", 20540, "2026-12-25", "Mullur Kere", 1),   # DSC01333
 ]
 
+# Sightings logged on eBird under the wrong bird, corrected here from the photos (Krish
+# agreed to each). The date, place and count stay as logged. Once the checklist itself
+# is fixed on eBird, the entry here simply stops matching and can be deleted.
+# (date, name in the export): (right common name, scientific name, approximate eBird order)
+CORRECTIONS = {
+    ("2026-12-27", "Eastern Red-rumped Swallow"): ("Barn Swallow", "Hirundo rustica", 24300),   # DSC01912
+}
+
 # Verbose eBird hotspot names get a friendlier display name. Anything not
 # listed here is used exactly as eBird has it — still accurate, just longer.
 LOC_SHORT = {
@@ -116,6 +124,9 @@ def main():
 
     species = {}
     for r in rows:
+        fix = CORRECTIONS.get((r["Date"], r["Common Name"]))
+        if fix:
+            r["Common Name"], r["Scientific Name"], r["Taxonomic Order"] = fix
         cn = MERGE_TO_BASE.get(r["Common Name"], r["Common Name"])
         sci = r["Scientific Name"] if cn == r["Common Name"] else species.get(cn, {}).get("sci") or r["Scientific Name"]
         d = species.setdefault(cn, {"sci": sci, "order": float(r["Taxonomic Order"]), "sightings": []})

@@ -215,8 +215,10 @@ FAMILIES = [
          [("2026-05-24", "Valley School", 1)]),
     ]),
     ("Swallows", [
+        ("barn-swallow", "Barn Swallow", "Hirundo rustica",
+         [("2026-12-27", "Saul Kere", 21)]),
         ("eastern-red-rumped-swallow", "Eastern Red-rumped Swallow", "Cecropis daurica",
-         [("2026-12-27", "Saul Kere", 21), ("2026-12-22", "Devarabisana Halli Lake", 2)]),
+         [("2026-12-22", "Devarabisana Halli Lake", 2)]),
     ]),
     ("Nuthatches", [
         ("white-breasted-nuthatch", "White-breasted Nuthatch", "Sitta carolinensis",

@@ -60,7 +60,7 @@ PHOTOS = {
                              "white-cheeked-barbet-3.jpg", "white-cheeked-barbet-4.jpg"],
     "rose-ringed-parakeet": ["rose-ringed-parakeet.jpg", "rose-ringed-parakeet-2.jpg",
                              "rose-ringed-parakeet-3.jpg"],
-    "spotted-dove": ["spotted-dove.jpg", "spotted-dove-2.jpg", "spotted-dove-3.jpg"],
+    "spotted-dove": ["spotted-dove-2.jpg", "spotted-dove-3.jpg", "spotted-dove.jpg"],
     "oriental-magpie-robin": "oriental-magpie-robin.jpg",
     "black-winged-kite": ["black-winged-kite.jpg", "black-winged-kite-2.jpg"],
     "shikra": ["shikra.jpg", "shikra-2.jpg", "shikra-3.jpg"],
@@ -172,8 +172,9 @@ PHOTOS = {
     "blue-tailed-bee-eater": ["blue-tailed-bee-eater.jpg"],
     "gray-wagtail": ["gray-wagtail.jpg"],
     "brown-shrike": ["brown-shrike.jpg"],
-    "bronze-winged-jacana": ["bronze-winged-jacana.jpg", "bronze-winged-jacana-2.jpg"],
-    "pied-kingfisher": ["pied-kingfisher.jpg", "pied-kingfisher-2.jpg"],   # distant; swap if a better one turns up
+    "barn-swallow": ["barn-swallow.jpg"],   # DSC01912
+    "bronze-winged-jacana": ["bronze-winged-jacana-2.jpg", "bronze-winged-jacana.jpg"],
+    "pied-kingfisher": ["pied-kingfisher-2.jpg", "pied-kingfisher.jpg"],
     "chestnut-tailed-starling": ["chestnut-tailed-starling.jpg"],
     "white-naped-woodpecker": ["white-naped-woodpecker.jpg", "white-naped-woodpecker-2.jpg",
                                "white-naped-woodpecker-3.jpg"],
@@ -335,7 +336,7 @@ HOME_HIDE_PHOTOS = [
     # 27 Dec: extra or smaller ones kept to the birds' own pages
     "bronze-winged-jacana.jpg", "indian-golden-oriole-2.jpg", "pied-kingfisher-2.jpg",
     "gray-heron-2.jpg", "black-drongo-6.jpg", "purple-rumped-sunbird-4.jpg",
-    "brown-shrike.jpg",
+    "brown-shrike.jpg", "indian-golden-oriole.jpg", "gray-wagtail.jpg", "barn-swallow.jpg",
     "red-wattled-lapwing-3.jpg",   # the pair on the rocks, 26 Dec
     "mallard-2.jpg",              # the swimming pair; the blue-wing one (-3) stays
 ]
@@ -345,7 +346,7 @@ HOME_HIDE_PHOTOS = [
 # for a while; empty the list to go back to pure newest-first. A pinned photo stays
 # up top until you take it out of this list, so new photos of that shape land
 # below it -- worth clearing now and then.
-HOME_PINNED = ["little-cormorant.jpg", "eurasian-coot-2.jpg", "purple-sunbird.jpg"]   # 27 Dec: the two with lilies, and the sunbird
+HOME_PINNED = ["little-cormorant.jpg", "purple-sunbird.jpg", "eurasian-coot-2.jpg", "bronze-winged-jacana-2.jpg"]   # 27 Dec
 
 # On the Species page every bird's tile is the same wide shape, so a tall photo
 # gets trimmed top and bottom to fit (on that page only -- the bird's own page and
