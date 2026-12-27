@@ -71,7 +71,7 @@ PHOTOS = {
     "black-kite": ["black-kite.jpg", "black-kite-3.jpg", "black-kite-2.jpg", "black-kite-4.jpg"],
     "gray-headed-swamphen": ["gray-headed-swamphen-3.jpg", "gray-headed-swamphen.jpg",
                              "gray-headed-swamphen-2.jpg", "gray-headed-swamphen-4.jpg"],
-    "red-wattled-lapwing": ["red-wattled-lapwing.jpg", "red-wattled-lapwing-2.jpg"],
+    "red-wattled-lapwing": ["red-wattled-lapwing.jpg", "red-wattled-lapwing-2.jpg", "red-wattled-lapwing-3.jpg"],   # -3 is DSC01839
     "little-egret": "little-egret.jpg",
     "white-browed-wagtail": ["white-browed-wagtail-2.jpg", "white-browed-wagtail.jpg"],
 
@@ -155,7 +155,10 @@ PHOTOS = {
     "little-cormorant": ["little-cormorant.jpg", "little-cormorant-2.jpg"],
     "gray-heron": ["gray-heron.jpg"],
     "house-crow": ["house-crow.jpg"],
-    "common-kingfisher": ["common-kingfisher.jpg", "common-kingfisher-2.jpg"],
+    "common-kingfisher": ["common-kingfisher.jpg", "common-kingfisher-2.jpg",
+        # 26 Dec evening: on the lilies DSC01837, 01714, 01786, 01798; by the fountain 01679
+        "common-kingfisher-3.jpg", "common-kingfisher-4.jpg", "common-kingfisher-5.jpg",
+        "common-kingfisher-6.jpg", "common-kingfisher-7.jpg"],
     "glossy-ibis": ["glossy-ibis.jpg", "glossy-ibis-2.jpg", "glossy-ibis-3.jpg"],
     "oriental-darter": ["oriental-darter.jpg"],
     # 24 Dec evening (Saul Kere) and 25 Dec 2026 (Mullur Kere) -- Sony a6700, from ~/photo picks.
@@ -213,6 +216,11 @@ PHOTO_TAGS = {
     "red-bellied-woodpecker.jpg": "female",
     "common-kingfisher.jpg": "female",
     "common-kingfisher-2.jpg": "male and female",
+    "common-kingfisher-3.jpg": "female",
+    "common-kingfisher-4.jpg": "female",
+    "common-kingfisher-5.jpg": "female",
+    "common-kingfisher-6.jpg": "female",
+    "common-kingfisher-7.jpg": "male",
     "mallard.jpg": "male and female",
     "mallard-2.jpg": "male and female",
     "mallard-3.jpg": "male and female",
@@ -313,6 +321,7 @@ HOME_HIDE_PHOTOS = [
     "chestnut-tailed-starling.jpg", "garganey.jpg", "lesser-whistling-duck.jpg",   # 27 Dec
     "coppersmith-barbet.jpg",     # its crop shows instead
     "white-naped-woodpecker.jpg",
+    "red-wattled-lapwing-3.jpg",   # the pair on the rocks, 26 Dec
     "mallard-2.jpg",              # the swimming pair; the blue-wing one (-3) stays
 ]
 
