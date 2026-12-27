@@ -115,7 +115,7 @@ A few things worth knowing:
 Open Terminal (`Cmd+Space`, type Terminal), then:
 
 ```
-cd ~/Desktop/website
+cd ~/website
 python3 scripts/build.py
 ```
 

@@ -7,7 +7,7 @@ GitHub (the repository **krriiah/birding_website**).
 ## The whole update process
 
 1. **Claude does the change and the build**, and saves it ("committed").
-   (If you ever build yourself: `cd ~/Desktop/website` then
+   (If you ever build yourself: `cd ~/website` then
    `python3 scripts/build.py` in Terminal, then save it in GitHub Desktop:
    type a short summary bottom-left and click **Commit to main**.)
 2. **You open GitHub Desktop and click Push origin** (top bar).

@@ -23,7 +23,7 @@ to Claude. Done.
 Open Terminal (`Cmd+Space`, type Terminal), then:
 
 ```
-cd ~/Desktop/website
+cd ~/website
 python3 scripts/import_ebird.py ~/Downloads/MyEBirdData.csv
 ```
 

@@ -30,7 +30,7 @@ A plain window with text will open. That's it, that's Terminal.
 Click into the Terminal window and type exactly this, then press `Enter`:
 
 ```
-cd ~/Desktop/website
+cd ~/website
 ```
 
 (`cd` means "go to this folder." You won't see much happen — that's normal.)
