@@ -313,6 +313,7 @@ HOME_HIDE_PHOTOS = [
     "chestnut-tailed-starling.jpg", "garganey.jpg", "lesser-whistling-duck.jpg",   # 27 Dec
     "coppersmith-barbet.jpg",     # its crop shows instead
     "white-naped-woodpecker.jpg",
+    "mallard-2.jpg",              # the swimming pair; the blue-wing one (-3) stays
 ]
 
 # Photos to put at the TOP of the homepage regardless of date, in this order (each
