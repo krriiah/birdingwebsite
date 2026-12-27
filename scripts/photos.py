@@ -168,6 +168,36 @@ PHOTOS = {
 # list. Words allowed: male, female, juvenile, adult; join two with "and"
 # ("male and female", "adult and juvenile").
 PHOTO_TAGS = {
+    "northern-cardinal.jpg": "male",
+    "northern-cardinal-2.jpg": "male",
+    "american-goldfinch-sunflower.jpg": "male",
+    "american-goldfinch-branch.jpg": "male",
+    "american-goldfinch-blue.jpg": "male",
+    "american-goldfinch-flight.jpg": "male",
+    "american-goldfinch-feeding.jpg": "male",
+    "american-goldfinch-seed.jpg": "male",
+    "house-finch.jpg": "male",
+    "red-winged-blackbird.jpg": "male",
+    "red-winged-blackbird-2.jpg": "male",
+    "hooded-merganser-crop.jpg": "male",
+    "hooded-merganser.jpg": "male",
+    "hooded-merganser-2.jpg": "male",
+    "purple-sunbird.jpg": "male",
+    "purple-sunbird-2.jpg": "male",
+    "purple-sunbird-3.jpg": "male",
+    "purple-rumped-sunbird-3.jpg": "male",
+    "pied-bushchat.jpg": "male",
+    "oriental-magpie-robin.jpg": "male",
+    "purple-rumped-sunbird.jpg": "female",
+    "purple-rumped-sunbird-2.jpg": "female",
+    "red-bellied-woodpecker.jpg": "female",
+    "common-kingfisher.jpg": "female",
+    "common-kingfisher-2.jpg": "male and female",
+    "mallard.jpg": "male and female",
+    "mallard-2.jpg": "male and female",
+    "mallard-3.jpg": "male and female",
+    "black-kite.jpg": "juvenile",
+    "black-kite-2.jpg": "juvenile",
 }
 
 # Your about-page portrait. Drop the file directly into images/ (not
