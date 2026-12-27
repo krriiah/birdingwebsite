@@ -22,7 +22,7 @@ from datetime import date
 from html import escape
 
 from ebird_data import FAMILIES, PATCHES  # real data; see scripts/import_ebird.py
-from photos import PHOTOS, PORTRAIT, HOME_BLOCKS, HOME_EXCLUDE, HOME_HIDE_PHOTOS, HOME_PER_SPECIES, HOME_PINNED, SHARE_IMAGE, TILE_FOCUS  # hand-maintained; see scripts/photos.py
+from photos import PHOTOS, PHOTO_TAGS, PORTRAIT, HOME_BLOCKS, HOME_EXCLUDE, HOME_HIDE_PHOTOS, HOME_PER_SPECIES, HOME_PINNED, SHARE_IMAGE, TILE_FOCUS  # hand-maintained; see scripts/photos.py
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -496,6 +496,11 @@ def optimize_photos():
                 continue
             im = ImageOps.exif_transpose(im).convert("RGB")
             w, h = im.size  # exif_transpose may have swapped these
+            if max(w, h) > MAX_DIM and path in species_paths:
+                # Keep a full-size copy (no camera data, so no GPS) for zooming in.
+                os.makedirs(FULL_DIR, exist_ok=True)
+                im.save(os.path.join(FULL_DIR, os.path.basename(path)), "JPEG",
+                        quality=88, optimize=True, progressive=True)
             if max(w, h) > MAX_DIM:
                 scale = MAX_DIM / max(w, h)
                 im = im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
@@ -637,11 +642,43 @@ def tile_img(label, filename, aria_hidden=True, style=""):
         escape(thumb[0], True), alt, dims_attr(thumb[1]), style)
 
 
+# Full-size copies of the photos, used only when someone zooms in on one: the
+# page itself keeps the lighter 2000px photo so it opens fast. optimize_photos()
+# makes them as new camera files arrive. A photo whose original is lost has none.
+FULL_DIR = os.path.join(ROOT, "images", "full")
+
+
+def full_data(filename):
+    """' data-full=".." data-fw=".."' -- the full-size copy and its width, or ''."""
+    dims = image_pixel_size(os.path.join(FULL_DIR, filename))
+    return ' data-full="/images/full/%s" data-fw="%d"' % (escape(filename, True), dims[0]) if dims else ""
+
+
+# The words a photo can be tagged with in PHOTO_TAGS (scripts/photos.py).
+TAG_WORDS = {"male", "female", "juvenile", "adult"}
+
+
+def photo_tag(filename):
+    """A photo's tag as shown on the site ('Male', 'Male and female'), or ''."""
+    words = [w for w in PHOTO_TAGS.get(filename, "").lower().split() if w != "and"]
+    bad = [w for w in words if w not in TAG_WORDS]
+    if bad:
+        sys.exit("\nStopped: PHOTO_TAGS says %r for %s.\nTags can only use: %s." % (
+            PHOTO_TAGS[filename], filename, ", ".join(sorted(TAG_WORDS))))
+    return " and ".join(words).capitalize()
+
+
+def tag_data(filename):
+    """' data-tag="Male"' for the full-screen view, or '' if the photo has no tag."""
+    tag = photo_tag(filename)
+    return ' data-tag="%s"' % tag if tag else ""
+
+
 def size_data(filename):
     """' data-w=".." data-h=".."' -- a photo's full size, so the full-screen view
     can open at the right shape before the file has arrived (js/site.js)."""
     dims = image_pixel_size(os.path.join(ROOT, "images", "species", filename))
-    return ' data-w="%d" data-h="%d"' % dims if dims else ""
+    return (' data-w="%d" data-h="%d"' % dims if dims else "") + full_data(filename) + tag_data(filename)
 
 
 def write(path, content):
@@ -687,6 +724,9 @@ def stage_assets():
                 if fname.startswith(".") or os.path.splitext(fname)[1].lower() not in allowed:
                     continue
                 src = os.path.join(dirpath, fname)
+                # a full-size copy only goes up while its photo is still on the site
+                if dirpath == FULL_DIR and fname not in PHOTO_SLUG:
+                    continue
                 dst = os.path.join(OUT, os.path.relpath(src, ROOT))
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 shutil.copy2(src, dst)
@@ -1078,17 +1118,18 @@ def build_species_detail():
                 thumbs.append(
                     '<button type="button" class="sp-thumb%s" aria-label="Show photo %d of %d" aria-pressed="%s" '
                     'data-lightbox-item="sp" data-label="%s" data-name="%s" data-when="%s" data-img="%s" '
-                    'data-w="%d" data-h="%d"><img src="%s" alt="" width="%d" height="%d" loading="lazy"></button>' % (
+                    '%s><img src="%s" alt="" width="%d" height="%d" loading="lazy"></button>' % (
                         " is-active" if n == 0 else "", n + 1, len(files), "true" if n == 0 else "false",
                         escape(sp["name"], True), escape(sp["name"], True), photo_when(f),
-                        escape(img_url(f), True), w, h, escape((thumb_for(f) or (img_url(f),))[0], True), w, h))
+                        escape(img_url(f), True), size_data(f).strip(), escape((thumb_for(f) or (img_url(f),))[0], True), w, h))
             strip = '<div class="sp-strip" role="group" aria-label="%s photos">\n    %s\n  </div>' % (
                 escape(sp["name"], True), "\n    ".join(thumbs))
 
         if files:
-            hero_html = '<a class="photo-link" href="/species/%s.html" %s data-label="%s" data-name="%s" data-when="%s" data-img="%s"%s>%s</a>\n  %s' % (
+            hero_html = '<a class="photo-link" href="/species/%s.html" %s data-label="%s" data-name="%s" data-when="%s" data-img="%s"%s>%s%s</a>\n  %s' % (
                 sp["slug"], hero_trigger, hero_label, escape(sp["name"]), photo_when(hero_img),
-                escape(img_url(hero_img), True), size_data(hero_img), photo(sp["name"], key=sp["slug"], aria_hidden=False), strip)
+                escape(img_url(hero_img), True), size_data(hero_img), photo(sp["name"], key=sp["slug"], aria_hidden=False),
+                '<span class="sp-tag"%s>%s</span>' % ("" if photo_tag(hero_img) else " hidden", photo_tag(hero_img)), strip)
         else:
             # No photo yet: a slim note, not a tall empty box.
             hero_html = '<div class="sp-nophoto">Not photographed yet</div>'

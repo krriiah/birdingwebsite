@@ -162,6 +162,14 @@ PHOTOS = {
     # homepage photo gets cropped -- the rest stay as you shot them.
 }
 
+# Male / female / juvenile labels, by filename. The label shows on the photo on the
+# bird's page and next to the date in the full-screen view. Only tag a photo when the
+# bird clearly shows it -- plenty of species look alike, and those stay out of this
+# list. Words allowed: male, female, juvenile, adult; join two with "and"
+# ("male and female", "adult and juvenile").
+PHOTO_TAGS = {
+}
+
 # Your about-page portrait. Drop the file directly into images/ (not
 # images/species/) and put its filename here — e.g. PORTRAIT = "portrait.jpg".
 # Leave it as None to show a placeholder instead. Update this line any time

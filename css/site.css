@@ -226,6 +226,13 @@ a:hover { color: var(--color-accent-600); }
 .sp-hero .photo.has-photo { height: auto; width: fit-content; max-width: 100%; margin: 0 auto; }
 .sp-hero .photo.has-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(58vw, 480px); }
 /* a bird with no photo: a slim note where the big photo would be */
+/* male / female / juvenile label on the big photo: a solid block inverted from the
+   page, like the full-screen caption */
+.sp-hero .photo-link { display: block; position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+.sp-tag { position: absolute; left: 12px; bottom: 12px; padding: 4px 9px; font-size: 12px; font-weight: 600; line-height: 1.4;
+  background: var(--color-text); color: var(--color-bg); }
+.sp-tag[hidden] { display: none; }
+:root:not([data-theme="dark"]) .sp-tag { background: #000; color: #fff; }
 .sp-nophoto { border: 1px solid var(--color-divider); padding: 12px 16px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 55%, transparent); }
 /* thumbnails under the big photo; tapping one swaps it in. One row, every
    thumbnail the same height, so mixed vertical/landscape photos never leave gaps.

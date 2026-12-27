@@ -113,6 +113,7 @@
     var hero = document.querySelector(".sp-hero .photo-link img");
     if (!hero) return;
     var thumbs = Array.prototype.slice.call(strip.querySelectorAll(".sp-thumb"));
+    var tagEl = document.querySelector(".sp-hero .sp-tag");
 
     // Scroll the strip sideways (never the page) just far enough to show it.
     function reveal(thumb) {
@@ -132,6 +133,10 @@
         hero.width = thumb.getAttribute("data-w");
         hero.height = thumb.getAttribute("data-h");
         hero.alt = thumb.getAttribute("data-name") || "";
+        if (tagEl) {
+          tagEl.textContent = thumb.getAttribute("data-tag") || "";
+          tagEl.hidden = !tagEl.textContent;
+        }
         reveal(thumb);
       });
     });
@@ -197,7 +202,7 @@
         imgEl.removeAttribute("src");
       }
       nameEl.textContent = el.getAttribute("data-name") || "";
-      whenEl.textContent = el.getAttribute("data-when") || "";
+      whenEl.textContent = [el.getAttribute("data-tag"), el.getAttribute("data-when")].filter(Boolean).join(" \u00b7 ");
       var href = el.getAttribute("data-href");
       if (href) { linkEl.href = href; linkEl.hidden = false; }
       else { linkEl.hidden = true; }
@@ -211,6 +216,7 @@
     // in it, and swap in the full photo once it has arrived. Before this, the
     // frame opened empty or showed the previous photo, then jumped.
     var loadToken = 0;
+    var full = null;   // the full-size copy of the photo showing: {url, width, state}
     var size = null;
     function fit() {
       if (!size) return;
@@ -222,7 +228,26 @@
       imgEl.style.width = Math.round(size[0] * s) + "px";
       imgEl.style.height = Math.round(size[1] * s) + "px";
     }
-    function load(el, full) {
+    // The full-size copy is big, so it is only fetched once you stay on a photo
+    // (desktop) or start to zoom, and it takes over from the normal photo when
+    // it has fully arrived -- the same picture in the same spot, just sharper.
+    function sharpen(swap) {
+      if (!full) return;
+      if (swap) full.swap = true;
+      if (full.state === "ready") { if (full.swap && imgEl.getAttribute("src") !== full.url) imgEl.src = full.url; return; }
+      if (full.state) return;
+      full.state = "loading";
+      var mine = full, my = loadToken;
+      mine.pic = new Image();
+      mine.pic.src = mine.url;
+      var ok = mine.pic.decode ? mine.pic.decode() : new Promise(function (res, rej) { mine.pic.onload = res; mine.pic.onerror = rej; });
+      ok.then(function () {
+        mine.state = "ready";
+        if (my === loadToken && full === mine) sharpen(false);
+      }, function () { mine.state = ""; });   // no luck: the normal photo stays
+    }
+    function load(el, normal) {
+      full = el.getAttribute("data-full") ? { url: el.getAttribute("data-full"), width: +el.getAttribute("data-fw"), state: "" } : null;
       var inner = el.querySelector("img");
       var w = +el.getAttribute("data-w"), h = +el.getAttribute("data-h");
       if (!(w && h) && inner) { w = +inner.getAttribute("width"); h = +inner.getAttribute("height"); }
@@ -235,12 +260,14 @@
       imgEl.style.visibility = "hidden";
       photoEl.classList.add("is-loading");
       var fullShown = false;
-      put(full, my, function () { return true; }, function () {
+      put(normal, my, function () { return true; }, function () {
         fullShown = true;
         photoEl.classList.remove("is-loading");
+        var saving = navigator.connection && navigator.connection.saveData;
+        if (canZoom.matches && !saving) setTimeout(function () { if (my === loadToken) sharpen(false); }, 600);
       });
       var preview = inner && inner.complete && inner.naturalWidth ? inner.currentSrc || inner.src : "";
-      if (preview && preview.indexOf(full) === -1) {
+      if (preview && preview.indexOf(normal) === -1) {
         put(preview, my, function () { return !fullShown; });
       }
     }
@@ -262,6 +289,7 @@
     }
     function unload() {
       loadToken++;
+      full = null;
       imgEl.removeAttribute("src");
       imgEl.style.visibility = "hidden";
     }
@@ -302,8 +330,8 @@
     });
 
     // Desktop zoom: click the photo to zoom in on that spot, move the mouse to
-    // look around, click again to zoom back out. It zooms as far as the file has
-    // real pixels for (at least 1.5x). Phones keep their own pinch-zoom.
+    // look around, click again to zoom back out. It zooms until one photo pixel
+    // is one screen pixel, within 2x to 4x. Phones keep their own pinch-zoom.
     var canZoom = window.matchMedia("(min-width: 641px) and (hover: hover)");
     function aim(e) {
       var r = photoEl.getBoundingClientRect();
@@ -320,11 +348,17 @@
       if (!canZoom.matches || !photoEl.classList.contains("has-photo")) return;
       if (photoEl.classList.contains("is-loading")) return;   // wait for the sharp photo
       if (photoEl.classList.contains("is-zoomed")) { unzoom(); return; }
-      var scale = Math.max(1.5, imgEl.naturalWidth / imgEl.offsetWidth);
+      var pixels = full ? full.width : imgEl.naturalWidth;
+      var scale = Math.min(4, Math.max(2, pixels / imgEl.offsetWidth / (window.devicePixelRatio || 1)));
+      sharpen(true);
       photoEl.classList.add("is-zoomed");
       aim(e);
       imgEl.style.transform = "scale(" + scale + ")";
     });
+    // Phones: two fingers down means a pinch-zoom is starting.
+    imgEl.addEventListener("touchstart", function (e) {
+      if (e.touches.length > 1 && !photoEl.classList.contains("is-loading")) sharpen(true);
+    }, { passive: true });
     imgEl.addEventListener("mousemove", function (e) {
       if (photoEl.classList.contains("is-zoomed")) aim(e);
     });
