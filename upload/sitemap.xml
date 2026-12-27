@@ -3,8 +3,11 @@
   <url><loc>https://krishbirding.com/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/about.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/lesser-whistling-duck.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/canada-goose.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/wood-duck.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/garganey.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/northern-shoveler.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/indian-spot-billed-duck.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/mallard.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/american-black-duck.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -17,11 +20,14 @@
   <url><loc>https://krishbirding.com/species/little-swift.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/asian-palm-swift.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/ruby-throated-hummingbird.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/eurasian-moorhen.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/eurasian-coot.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/gray-headed-swamphen.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/white-breasted-waterhen.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/black-winged-stilt.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/red-wattled-lapwing.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/bronze-winged-jacana.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/common-sandpiper.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/laughing-gull.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/little-grebe.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/asian-openbill.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -42,6 +48,7 @@
   <url><loc>https://krishbirding.com/species/black-winged-kite.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/shikra.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/coopers-hawk.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/western-marsh-harrier.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/black-kite.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/brahminy-kite.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/bald-eagle.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -49,16 +56,22 @@
   <url><loc>https://krishbirding.com/species/spotted-owlet.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/indian-gray-hornbill.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/asian-green-bee-eater.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/blue-tailed-bee-eater.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/common-kingfisher.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/white-throated-kingfisher.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/belted-kingfisher.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/pied-kingfisher.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/coppersmith-barbet.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/white-cheeked-barbet.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/red-bellied-woodpecker.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/downy-woodpecker.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/white-naped-woodpecker.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/rose-ringed-parakeet.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/plum-headed-parakeet.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/indian-golden-oriole.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/common-iora.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/black-drongo.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/brown-shrike.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/blue-jay.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/rufous-treepie.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/house-crow.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -72,11 +85,14 @@
   <url><loc>https://krishbirding.com/species/ashy-prinia.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/red-whiskered-bulbul.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/red-vented-bulbul.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/greenish-warbler.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/indian-white-eye.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/eastern-red-rumped-swallow.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/white-breasted-nuthatch.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/european-starling.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/chestnut-tailed-starling.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/common-myna.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/jungle-myna.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/gray-catbird.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/eastern-bluebird.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/american-robin.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -84,6 +100,7 @@
   <url><loc>https://krishbirding.com/species/pied-bushchat.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/cedar-waxwing.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/house-sparrow.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://krishbirding.com/species/gray-wagtail.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/white-browed-wagtail.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/pale-billed-flowerpecker.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://krishbirding.com/species/purple-rumped-sunbird.html</loc><lastmod>2026-12-27</lastmod></url>
