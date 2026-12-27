@@ -450,3 +450,31 @@ a:hover { color: var(--color-accent-600); }
   text-decoration: underline; text-underline-offset: 3px; }
 .lightbox .lb-link::after { content: "\2192"; display: inline-block; margin-left: 6px; text-decoration: none; }
 .lightbox .lb-link:hover { color: var(--color-accent); }
+
+/* The flapping bird shown while a big photo loads (drawn in site.js, addBird).
+   It waits a third of a second before appearing, so quick loads never flash it. */
+.flap { position: absolute; inset: 0; margin: auto; width: 76px; height: 55px; pointer-events: none;
+  color: var(--color-text); opacity: 0; visibility: hidden; }
+.flap svg { display: block; width: 100%; height: 100%; opacity: .8; }
+.is-waiting > .flap, .is-loading > .flap, .is-sharpening > .flap { opacity: 1; visibility: visible; transition: opacity .2s ease .35s; }
+.flap-bird { animation: flap-bob .62s ease-in-out infinite; }
+.flap-wing { transform-origin: 32px 24px; animation: flap-wing .62s ease-in-out infinite; }
+.flap-far { opacity: .5; }
+@keyframes flap-wing { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-.85); } }
+@keyframes flap-bob { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
+.flap-bird, .flap-wing { animation-play-state: paused; }
+.is-waiting > .flap *, .is-loading > .flap *, .is-sharpening > .flap * { animation-play-state: running; }
+/* bird page: the photo stays hidden until it's whole; when you pick another
+   photo the old one dims until the new one is in */
+.sp-hero .photo img { transition: opacity .2s ease; }
+.sp-hero .photo.is-waiting img { opacity: .25; transition-delay: .35s; }
+.sp-hero .photo.is-first img { opacity: 0; transition: none; }
+.sp-hero .photo.is-waiting + .sp-tag { visibility: hidden; }
+/* full screen: middle of the empty frame, or a small block in the corner once
+   there's a photo to look at */
+.lightbox .flap { color: #fff; }
+.lightbox .photo:not(.is-blank) > .flap { inset: 12px 12px auto auto; margin: 0; box-sizing: border-box; width: 50px; height: 40px; padding: 7px 8px;
+  background: rgba(0, 0, 0, .72); }
+@media (prefers-reduced-motion: reduce) {
+  .flap-bird, .flap-wing { animation: none; }
+}

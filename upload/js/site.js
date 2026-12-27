@@ -106,6 +106,32 @@
     window.addEventListener("resize", layout);
   }
 
+  // — the little flapping bird shown while a big photo loads —
+  // The CSS holds it back for a moment, so a photo that loads quickly never
+  // flashes it. Look for .flap in site.css.
+  function addBird(photo) {
+    var bird = document.createElement("span");
+    bird.className = "flap";
+    bird.setAttribute("aria-hidden", "true");
+    bird.innerHTML = '<svg viewBox="0 -2 64 46" fill="currentColor"><g class="flap-bird">' +
+      '<path class="flap-wing flap-far" d="M43 23 C41 12 33 4 23 1 C25 10 27 17 31 23 Z"/>' +
+      '<path d="M3 22 L17 25.5 C24 20 36 19 43 19.5 C46 15.5 53 15.5 55 20 L61 22 L55 24 C52 30 42 33.5 32 33.5 C24 33.5 18 31.5 14 29 L2 28.5 Z"/>' +
+      '<path class="flap-wing" d="M40 24 C37 12 27 3 13 0 C16 10 20 18 25 25 Z"/></g></svg>';
+    photo.appendChild(bird);
+  }
+
+  // — species page: the bird flaps in the big photo's place until it arrives —
+  function initHeroLoading() {
+    var hero = document.querySelector(".sp-hero .photo-link img");
+    if (!hero) return;
+    var photo = hero.parentNode;
+    addBird(photo);
+    function done() { photo.classList.remove("is-waiting", "is-first"); }
+    hero.addEventListener("load", done);
+    hero.addEventListener("error", done);
+    if (!hero.complete) photo.classList.add("is-waiting", "is-first");
+  }
+
   // — species page: thumbnail strip swaps the big photo —
   function initSpeciesStrip() {
     var strip = document.querySelector(".sp-strip");
@@ -133,6 +159,7 @@
         hero.width = thumb.getAttribute("data-w");
         hero.height = thumb.getAttribute("data-h");
         hero.alt = thumb.getAttribute("data-name") || "";
+        hero.parentNode.classList.toggle("is-waiting", !hero.complete);
         if (tagEl) {
           tagEl.textContent = thumb.getAttribute("data-tag") || "";
           tagEl.hidden = !tagEl.textContent;
@@ -163,6 +190,7 @@
     var whenEl = box.querySelector(".lb-when");
     var linkEl = box.querySelector(".lb-link");
     var closeBtn = box.querySelector(".lightbox-close");
+    addBird(photoEl);
     var prevBtn = box.querySelector(".lightbox-prev");
     var nextBtn = box.querySelector(".lightbox-next");
 
@@ -234,6 +262,8 @@
     function sharpen(swap) {
       if (!full) return;
       if (swap) full.swap = true;
+      // zoomed in before the sharp copy is here: the bird flaps in the corner
+      photoEl.classList.toggle("is-sharpening", !!full.swap && full.state !== "ready");
       if (full.state === "ready") { if (full.swap && imgEl.getAttribute("src") !== full.url) imgEl.src = full.url; return; }
       if (full.state) return;
       full.state = "loading";
@@ -244,7 +274,10 @@
       ok.then(function () {
         mine.state = "ready";
         if (my === loadToken && full === mine) sharpen(false);
-      }, function () { mine.state = ""; });   // no luck: the normal photo stays
+      }, function () {
+        mine.state = "";
+        if (full === mine) photoEl.classList.remove("is-sharpening");
+      });   // no luck: the normal photo stays
     }
     function load(el, normal) {
       full = el.getAttribute("data-full") ? { url: el.getAttribute("data-full"), width: +el.getAttribute("data-fw"), state: "" } : null;
@@ -257,7 +290,8 @@
       // Hide whatever photo was in the frame last time, right now: a browser
       // keeps showing the old picture until a new one is ready. Until then the
       // frame is a plain dark block of the right shape.
-      imgEl.style.visibility = "hidden";
+      blank(true);
+      photoEl.classList.remove("is-sharpening");
       photoEl.classList.add("is-loading");
       var fullShown = false;
       put(normal, my, function () { return true; }, function () {
@@ -271,6 +305,11 @@
         put(preview, my, function () { return !fullShown; });
       }
     }
+    // is-blank = nothing in the frame yet, so the bird goes in the middle, not the corner
+    function blank(on) {
+      imgEl.style.visibility = on ? "hidden" : "";
+      photoEl.classList.toggle("is-blank", on);
+    }
     // Put a photo in the frame only once it is fully downloaded and decoded, so
     // it never appears half-drawn, broken or late. ok() is checked at that
     // moment (the small preview must not replace a full photo already shown).
@@ -280,9 +319,9 @@
       var ready = pic.decode ? pic.decode() : new Promise(function (res, rej) { pic.onload = res; pic.onerror = rej; });
       function go() {
         if (my !== loadToken || !ok()) return;
-        imgEl.onload = function () { if (my === loadToken) imgEl.style.visibility = ""; };
+        imgEl.onload = function () { if (my === loadToken) blank(false); };
         imgEl.src = url;
-        if (imgEl.complete && imgEl.naturalWidth) imgEl.style.visibility = "";
+        if (imgEl.complete && imgEl.naturalWidth) blank(false);
         if (done) done();
       }
       ready.then(go, go);
@@ -291,7 +330,8 @@
       loadToken++;
       full = null;
       imgEl.removeAttribute("src");
-      imgEl.style.visibility = "hidden";
+      photoEl.classList.remove("is-loading", "is-sharpening");
+      blank(true);
     }
     window.addEventListener("resize", function () { if (box.classList.contains("is-open")) fit(); });
 
@@ -340,7 +380,7 @@
       imgEl.style.transformOrigin = x + "% " + y + "%";
     }
     function unzoom() {
-      photoEl.classList.remove("is-zoomed");
+      photoEl.classList.remove("is-zoomed", "is-sharpening");
       imgEl.style.transform = "";
       imgEl.style.transformOrigin = "";
     }
@@ -466,6 +506,7 @@
     initThemeToggle();
     initNav();
     initLightbox();
+    initHeroLoading();
     initSpeciesStrip();
     initNotesFilter();
     initSpeciesSearch();
