@@ -12,6 +12,8 @@ is regenerated separately — see scripts/import_ebird.py. Field notes live as
 plain-text files in field-notes/*.md — see HOW_TO_WRITE_A_NOTE.md. Bio copy,
 gear, and patches are small constants near build_about() in this file.
 """
+import base64
+import io
 import json
 import os
 import re
@@ -630,6 +632,26 @@ def thumb_for(filename):
     return "/images/thumbs/" + name, dst
 
 
+def soft_copy(path, style=""):
+    """A tiny (24px, about half a KB) version of a tile photo, written straight
+    into the page, so a soft blur of the photo shows with nothing to download."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            im.draft("RGB", (96, 96))
+            im = im.convert("RGB")
+            w, h = im.size
+            k = 24 / max(w, h)
+            im = im.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS)
+            out = io.BytesIO()
+            im.save(out, "JPEG", quality=50, optimize=True)
+    except (ImportError, OSError):
+        return ""
+    where = re.search(r"object-position:\s*([^;\"]+)", style)   # same crop as the photo
+    return '<span class="soft" aria-hidden="true" style="background-image:url(data:image/jpeg;base64,%s)%s"></span>' % (
+        base64.b64encode(out.getvalue()).decode(), ";background-position:" + where.group(1) if where else "")
+
+
 def tile_img(label, filename, aria_hidden=True, style=""):
     """photo_img(), but showing the small preview copy -- for the homepage
     gallery and the Species page tiles, where photos are shown small. The
@@ -638,8 +660,8 @@ def tile_img(label, filename, aria_hidden=True, style=""):
     if not thumb:
         return photo_img(label, filename, aria_hidden, style)
     alt = "" if aria_hidden else escape(label, True)
-    return '<div class="photo has-photo"><img src="%s" alt="%s"%s%s loading="lazy"></div>' % (
-        escape(thumb[0], True), alt, dims_attr(thumb[1]), style)
+    return '<div class="photo has-photo">%s<img src="%s" alt="%s"%s%s loading="lazy"></div>' % (
+        soft_copy(thumb[1], style), escape(thumb[0], True), alt, dims_attr(thumb[1]), style)
 
 
 # Full-size copies of the photos, used only when someone zooms in on one: the

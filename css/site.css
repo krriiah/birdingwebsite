@@ -451,30 +451,30 @@ a:hover { color: var(--color-accent-600); }
 .lightbox .lb-link::after { content: "\2192"; display: inline-block; margin-left: 6px; text-decoration: none; }
 .lightbox .lb-link:hover { color: var(--color-accent); }
 
-/* The flapping bird shown while a big photo loads (drawn in site.js, addBird).
-   It waits a third of a second before appearing, so quick loads never flash it. */
-.flap { position: absolute; inset: 0; margin: auto; width: 76px; height: 55px; pointer-events: none;
-  color: var(--color-text); opacity: 0; visibility: hidden; }
-.flap svg { display: block; width: 100%; height: 100%; opacity: .8; }
-.is-waiting > .flap, .is-loading > .flap, .is-sharpening > .flap { opacity: 1; visibility: visible; transition: opacity .2s ease .35s; }
-.flap-bird { animation: flap-bob .62s ease-in-out infinite; }
-.flap-wing { transform-origin: 32px 24px; animation: flap-wing .62s ease-in-out infinite; }
-.flap-far { opacity: .5; }
-@keyframes flap-wing { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-.85); } }
-@keyframes flap-bob { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
-.flap-bird, .flap-wing { animation-play-state: paused; }
-.is-waiting > .flap *, .is-loading > .flap *, .is-sharpening > .flap * { animation-play-state: running; }
+/* Camera focus brackets shown while a big photo loads (site.js, addFocus). Black
+   in light mode, white in dark mode and full screen; they flip to the other
+   colour as they lock. The thin glow of the opposite colour keeps them visible
+   over any photo. The .35s wait means quick loads never flash them. */
+.focus { --hunt: #000; --lock: #fff; position: absolute; inset: 0; margin: auto; width: 96px; height: 66px; pointer-events: none;
+  color: var(--hunt); filter: drop-shadow(0 0 1px var(--lock)) drop-shadow(0 0 1px var(--lock)); opacity: 0; visibility: hidden; }
+:root[data-theme="dark"] .focus, .lightbox .focus { --hunt: #fff; --lock: #000; }
+.focus svg { display: block; width: 100%; height: 100%; }
+.is-waiting > .focus, .is-loading > .focus, .is-sharpening > .focus { opacity: 1; visibility: visible; transition: opacity .2s ease .35s; }
+.is-waiting > .focus svg, .is-loading > .focus svg, .is-sharpening > .focus svg { animation: focus-hunt 1.3s ease-in-out infinite; }
+.is-locked > .focus { visibility: visible; color: var(--lock); filter: drop-shadow(0 0 1px var(--hunt)) drop-shadow(0 0 1px var(--hunt)); animation: focus-lock .7s ease forwards; }
+.is-locked > .focus svg { transform: scale(.78); }
+@keyframes focus-hunt { 0%, 100% { transform: scale(1); } 35% { transform: scale(.72); } 65% { transform: scale(.9); } }
+@keyframes focus-lock { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+/* small photos: the soft version sits under the photo, which fades in over it */
+.soft { position: absolute; inset: -14px; background-size: cover; background-position: center; filter: blur(8px); }
+.soft + img { position: relative; transition: opacity .35s ease; }
+.is-soft > img { opacity: 0; }
 /* bird page: the photo stays hidden until it's whole; when you pick another
    photo the old one dims until the new one is in */
 .sp-hero .photo img { transition: opacity .2s ease; }
 .sp-hero .photo.is-waiting img { opacity: .25; transition-delay: .35s; }
 .sp-hero .photo.is-first img { opacity: 0; transition: none; }
 .sp-hero .photo.is-waiting + .sp-tag { visibility: hidden; }
-/* full screen: middle of the empty frame, or a small block in the corner once
-   there's a photo to look at */
-.lightbox .flap { color: #fff; }
-.lightbox .photo:not(.is-blank) > .flap { inset: 12px 12px auto auto; margin: 0; box-sizing: border-box; width: 50px; height: 40px; padding: 7px 8px;
-  background: rgba(0, 0, 0, .72); }
 @media (prefers-reduced-motion: reduce) {
-  .flap-bird, .flap-wing { animation: none; }
+  .is-waiting > .focus svg, .is-loading > .focus svg, .is-sharpening > .focus svg { animation: none; }
 }

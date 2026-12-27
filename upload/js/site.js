@@ -106,30 +106,58 @@
     window.addEventListener("resize", layout);
   }
 
-  // — the little flapping bird shown while a big photo loads —
-  // The CSS holds it back for a moment, so a photo that loads quickly never
-  // flashes it. Look for .flap in site.css.
-  function addBird(photo) {
-    var bird = document.createElement("span");
-    bird.className = "flap";
-    bird.setAttribute("aria-hidden", "true");
-    bird.innerHTML = '<svg viewBox="0 -2 64 46" fill="currentColor"><g class="flap-bird">' +
-      '<path class="flap-wing flap-far" d="M43 23 C41 12 33 4 23 1 C25 10 27 17 31 23 Z"/>' +
-      '<path d="M3 22 L17 25.5 C24 20 36 19 43 19.5 C46 15.5 53 15.5 55 20 L61 22 L55 24 C52 30 42 33.5 32 33.5 C24 33.5 18 31.5 14 29 L2 28.5 Z"/>' +
-      '<path class="flap-wing" d="M40 24 C37 12 27 3 13 0 C16 10 20 18 25 25 Z"/></g></svg>';
-    photo.appendChild(bird);
+  // — camera focus brackets, shown while a big photo loads —
+  // They hunt in and out like a camera looking for focus, then snap in, flip
+  // colour and fade once the photo is there. The CSS holds them back for a
+  // moment, so a photo that loads quickly never flashes them: see .focus in site.css.
+  var FOCUS_DELAY = 350;   // keep in step with the delay in site.css
+  function addFocus(photo) {
+    var el = document.createElement("span");
+    el.className = "focus";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<svg viewBox="0 0 96 66" fill="none" stroke="currentColor" stroke-width="2.5">' +
+      '<path d="M4 19V4H19M77 4H92V19M92 47V62H77M19 62H4V47"/></svg>';
+    photo.appendChild(el);
+  }
+  function seek(photo, why) {
+    if (photo.classList.contains(why)) return;
+    photo.classList.remove("is-locked");
+    photo.classList.add(why);
+    photo.seekStart = Date.now();
+  }
+  // got = the photo arrived (not a failure, and not you moving on)
+  function settle(photo, why, got) {
+    if (!photo.classList.contains(why)) return;
+    photo.classList.remove(why);
+    if (!got || Date.now() - photo.seekStart < FOCUS_DELAY + 100) return;
+    photo.classList.add("is-locked");
+    clearTimeout(photo.lockTimer);
+    photo.lockTimer = setTimeout(function () { photo.classList.remove("is-locked"); }, 700);
   }
 
-  // — species page: the bird flaps in the big photo's place until it arrives —
+  // — small photos (homepage, Species page): a soft version, written into the
+  //   page itself, shows until the photo is in, then the photo fades in over it —
+  function initSoft() {
+    Array.prototype.forEach.call(document.querySelectorAll(".soft + img"), function (img) {
+      if (img.complete && img.naturalWidth) return;
+      var photo = img.parentNode;
+      function done() { photo.classList.remove("is-soft"); }
+      photo.classList.add("is-soft");
+      img.addEventListener("load", done);
+      img.addEventListener("error", done);
+    });
+  }
+
+  // — species page: focus brackets in the big photo's place until it arrives —
   function initHeroLoading() {
     var hero = document.querySelector(".sp-hero .photo-link img");
     if (!hero) return;
     var photo = hero.parentNode;
-    addBird(photo);
-    function done() { photo.classList.remove("is-waiting", "is-first"); }
+    addFocus(photo);
+    function done(e) { photo.classList.remove("is-first"); settle(photo, "is-waiting", e.type === "load"); }
     hero.addEventListener("load", done);
     hero.addEventListener("error", done);
-    if (!hero.complete) photo.classList.add("is-waiting", "is-first");
+    if (!hero.complete) { photo.classList.add("is-first"); seek(photo, "is-waiting"); }
   }
 
   // — species page: thumbnail strip swaps the big photo —
@@ -159,7 +187,7 @@
         hero.width = thumb.getAttribute("data-w");
         hero.height = thumb.getAttribute("data-h");
         hero.alt = thumb.getAttribute("data-name") || "";
-        hero.parentNode.classList.toggle("is-waiting", !hero.complete);
+        if (hero.complete) settle(hero.parentNode, "is-waiting", true); else seek(hero.parentNode, "is-waiting");
         if (tagEl) {
           tagEl.textContent = thumb.getAttribute("data-tag") || "";
           tagEl.hidden = !tagEl.textContent;
@@ -190,7 +218,7 @@
     var whenEl = box.querySelector(".lb-when");
     var linkEl = box.querySelector(".lb-link");
     var closeBtn = box.querySelector(".lightbox-close");
-    addBird(photoEl);
+    addFocus(photoEl);
     var prevBtn = box.querySelector(".lightbox-prev");
     var nextBtn = box.querySelector(".lightbox-next");
 
@@ -262,8 +290,9 @@
     function sharpen(swap) {
       if (!full) return;
       if (swap) full.swap = true;
-      // zoomed in before the sharp copy is here: the bird flaps in the corner
-      photoEl.classList.toggle("is-sharpening", !!full.swap && full.state !== "ready");
+      // zoomed in before the sharp copy is here: the focus brackets hunt
+      if (full.state === "ready") settle(photoEl, "is-sharpening", true);
+      else if (full.swap) seek(photoEl, "is-sharpening");
       if (full.state === "ready") { if (full.swap && imgEl.getAttribute("src") !== full.url) imgEl.src = full.url; return; }
       if (full.state) return;
       full.state = "loading";
@@ -276,7 +305,7 @@
         if (my === loadToken && full === mine) sharpen(false);
       }, function () {
         mine.state = "";
-        if (full === mine) photoEl.classList.remove("is-sharpening");
+        if (full === mine) settle(photoEl, "is-sharpening", false);
       });   // no luck: the normal photo stays
     }
     function load(el, normal) {
@@ -291,12 +320,12 @@
       // keeps showing the old picture until a new one is ready. Until then the
       // frame is a plain dark block of the right shape.
       blank(true);
-      photoEl.classList.remove("is-sharpening");
-      photoEl.classList.add("is-loading");
+      photoEl.classList.remove("is-sharpening", "is-loading");
+      seek(photoEl, "is-loading");
       var fullShown = false;
       put(normal, my, function () { return true; }, function () {
         fullShown = true;
-        photoEl.classList.remove("is-loading");
+        settle(photoEl, "is-loading", imgEl.complete && imgEl.naturalWidth > 0);
         var saving = navigator.connection && navigator.connection.saveData;
         if (canZoom.matches && !saving) setTimeout(function () { if (my === loadToken) sharpen(false); }, 600);
       });
@@ -305,10 +334,8 @@
         put(preview, my, function () { return !fullShown; });
       }
     }
-    // is-blank = nothing in the frame yet, so the bird goes in the middle, not the corner
     function blank(on) {
       imgEl.style.visibility = on ? "hidden" : "";
-      photoEl.classList.toggle("is-blank", on);
     }
     // Put a photo in the frame only once it is fully downloaded and decoded, so
     // it never appears half-drawn, broken or late. ok() is checked at that
@@ -330,7 +357,7 @@
       loadToken++;
       full = null;
       imgEl.removeAttribute("src");
-      photoEl.classList.remove("is-loading", "is-sharpening");
+      photoEl.classList.remove("is-loading", "is-sharpening", "is-locked");
       blank(true);
     }
     window.addEventListener("resize", function () { if (box.classList.contains("is-open")) fit(); });
@@ -506,6 +533,7 @@
     initThemeToggle();
     initNav();
     initLightbox();
+    initSoft();
     initHeroLoading();
     initSpeciesStrip();
     initNotesFilter();
