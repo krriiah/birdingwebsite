@@ -1,5 +1,5 @@
 /* Modernist — design-system tokens and component classes.
-   Vendored from the "Modernist" Claude Design system. Retune colors, type,
+   Retune colors, type,
    spacing and radius here; every page reads from these variables. */
 /* Archivo is loaded with <link> tags in each page's <head> (see build.py).
    An @import here would block rendering until this file is both fetched and
