@@ -1383,7 +1383,6 @@ def build_about():
   <div class="about-copy">
     <h1>amateur bird observer.</h1>
     <p>I'm Krish, an economics student at Penn State. %d species logged on eBird so far, split between Bengaluru, New York, and Pennsylvania. Sightings come from eBird, the photos are mine, and I add more whenever I remember to empty my SD card.</p>
-    <p>I built this site with AI, along with a private audiobook app that replaced my Kindle. Shoot me an email if you want to talk about birds or either of those.</p>
   </div>
 </div>
 <div class="two-col rule">

@@ -346,7 +346,7 @@ HOME_HIDE_PHOTOS = [
 # for a while; empty the list to go back to pure newest-first. A pinned photo stays
 # up top until you take it out of this list, so new photos of that shape land
 # below it -- worth clearing now and then.
-HOME_PINNED = ["little-cormorant.jpg", "purple-sunbird.jpg", "eurasian-coot-2.jpg", "bronze-winged-jacana-2.jpg"]   # 27 Dec
+HOME_PINNED = []   # cleared 31 Dec
 
 # On the Species page every bird's tile is the same wide shape, so a tall photo
 # gets trimmed top and bottom to fit (on that page only -- the bird's own page and
