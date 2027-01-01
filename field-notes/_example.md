@@ -18,7 +18,7 @@ caption underneath; leave it off if you don't want one.
 
 Two side by side — separate them with a `|` and use `photos`:
 
-[photos: black-kite.jpg | black-kite-2.jpg] One caption for the pair.
+[photos: black-kite.jpg | black-kite-4.jpg] One caption for the pair.
 
 That's really it. Delete this file's leading underscore and rename it,
 edit the fields above and the writing below, then run the build. Or just

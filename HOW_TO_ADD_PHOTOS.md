@@ -81,7 +81,7 @@ Save with `Cmd + S`, then close the window.
 ```
 PHOTOS = {
     "black-kite": "black-kite.jpg",
-    "painted-stork": "painted-stork.jpg",
+    "painted-stork": "painted-stork-2.jpg",
 }
 ```
 

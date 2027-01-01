@@ -33,7 +33,7 @@ PHOTOS = {
     "eastern-bluebird": ["eastern-bluebird-perched.jpg", "eastern-bluebird-flight.jpg"],
     "american-black-duck": "american-black-duck.jpg",
     "song-sparrow": ["song-sparrow-2.jpg", "song-sparrow.jpg"],
-    "american-goldfinch": ["american-goldfinch-sunflower.jpg", "american-goldfinch-branch.jpg",
+    "american-goldfinch": ["american-goldfinch-sunflower.jpg",
                            "american-goldfinch-blue.jpg",
                            "american-goldfinch-flight.jpg", "american-goldfinch-feeding.jpg",
                            "american-goldfinch-seed.jpg",
@@ -43,42 +43,41 @@ PHOTOS = {
 
     # Saul Kere, 22 May 2026 — Nikon Coolpix
     "rufous-treepie": ["rufous-treepie.jpg", "rufous-treepie-2.jpg"],
-    "spotted-owlet": ["spotted-owlet-2.jpg", "spotted-owlet.jpg", "spotted-owlet-3.jpg"],
-    "red-whiskered-bulbul": ["red-whiskered-bulbul.jpg", "red-whiskered-bulbul-2.jpg"],
-    "indian-pond-heron": ["indian-pond-heron.jpg", "indian-pond-heron-2.jpg", "indian-pond-heron-3.jpg"],
-    "purple-heron": ["purple-heron.jpg", "purple-heron-2.jpg", "purple-heron-3.jpg", "purple-heron-4.jpg"],
+    "spotted-owlet": ["spotted-owlet-2.jpg", "spotted-owlet.jpg"],
+    "red-whiskered-bulbul": ["red-whiskered-bulbul.jpg"],
+    "indian-pond-heron": ["indian-pond-heron.jpg", "indian-pond-heron-3.jpg"],
+    "purple-heron": ["purple-heron.jpg", "purple-heron-2.jpg", "purple-heron-4.jpg"],
     "pied-bushchat": "pied-bushchat.jpg",
-    "black-drongo": ["black-drongo-4.jpg", "black-drongo.jpg", "black-drongo-2.jpg",
-                     "black-drongo-3.jpg", "black-drongo-5.jpg", "black-drongo-6.jpg"],
+    "black-drongo": ["black-drongo-4.jpg",
+                     "black-drongo-5.jpg", "black-drongo-6.jpg"],
     "common-myna": "common-myna.jpg",
     "great-cormorant": "great-cormorant.jpg",
-    "purple-rumped-sunbird": ["purple-rumped-sunbird-3.jpg", "purple-rumped-sunbird.jpg", "purple-rumped-sunbird-2.jpg", "purple-rumped-sunbird-4.jpg"],
+    "purple-rumped-sunbird": ["purple-rumped-sunbird-3.jpg", "purple-rumped-sunbird-4.jpg"],
 
     # Saul Kere, 17 May 2026 + Valley School / Aadarsh Palm Retreat, 24 May 2026
     # 1 = adult passing a berry to a begging juvenile; 2 = the pair again
     "white-cheeked-barbet": ["white-cheeked-barbet.jpg", "white-cheeked-barbet-2.jpg",
-                             "white-cheeked-barbet-3.jpg", "white-cheeked-barbet-4.jpg"],
-    "rose-ringed-parakeet": ["rose-ringed-parakeet.jpg", "rose-ringed-parakeet-2.jpg",
-                             "rose-ringed-parakeet-3.jpg"],
-    "spotted-dove": ["spotted-dove-2.jpg", "spotted-dove-3.jpg", "spotted-dove.jpg"],
+                             "white-cheeked-barbet-3.jpg"],
+    "rose-ringed-parakeet": ["rose-ringed-parakeet.jpg", "rose-ringed-parakeet-2.jpg"],
+    "spotted-dove": ["spotted-dove-2.jpg", "spotted-dove-3.jpg"],
     "oriental-magpie-robin": "oriental-magpie-robin.jpg",
-    "black-winged-kite": ["black-winged-kite.jpg", "black-winged-kite-2.jpg"],
-    "shikra": ["shikra.jpg", "shikra-2.jpg", "shikra-3.jpg"],
-    "jerdons-bushlark": ["jerdons-bushlark.jpg", "jerdons-bushlark-2.jpg"],
+    "black-winged-kite": ["black-winged-kite.jpg"],
+    "shikra": ["shikra.jpg"],
+    "jerdons-bushlark": ["jerdons-bushlark.jpg"],
     "red-vented-bulbul": "red-vented-bulbul.jpg",
 
     # Saul Kere, 22 May 2026 (the wider set)
-    "black-kite": ["black-kite.jpg", "black-kite-3.jpg", "black-kite-2.jpg", "black-kite-4.jpg"],
+    "black-kite": ["black-kite.jpg", "black-kite-4.jpg"],
     "gray-headed-swamphen": ["gray-headed-swamphen-3.jpg", "gray-headed-swamphen.jpg",
-                             "gray-headed-swamphen-2.jpg", "gray-headed-swamphen-4.jpg"],
+                             "gray-headed-swamphen-4.jpg"],
     "red-wattled-lapwing": ["red-wattled-lapwing.jpg", "red-wattled-lapwing-2.jpg", "red-wattled-lapwing-3.jpg"],   # -3 is DSC01839
     "little-egret": "little-egret.jpg",
-    "white-browed-wagtail": ["white-browed-wagtail-2.jpg", "white-browed-wagtail.jpg"],
+    "white-browed-wagtail": ["white-browed-wagtail-2.jpg"],
 
     # Pennsylvania / New York, August 2026 — Sony a6700
     "european-starling": ["european-starling-crop.jpg", "european-starling-full.jpg",
                           "european-starling.jpg", "european-starling-2.jpg"],
-    "rock-pigeon": ["rock-pigeon.jpg", "rock-pigeon-2.jpg"],
+    "rock-pigeon": ["rock-pigeon.jpg"],
     # cedar-waxwing-2 (DSC06832) and american-crow (DSC06772) were two of the six
     # "unidentified" 9 Aug frames in ~/Downloads/owie, worked out on 10 Nov. The crow
     # is American on your say-so (the photo alone can't rule out Fish Crow).
@@ -92,7 +91,7 @@ PHOTOS = {
     #              DSC08353 stem (7 Sep), DSC08630 autumn plumage (5 Oct)
     #   robin DSC08031 · house sparrow DSC08010, DSC08017 · cardinal DSC07979 (6 Sep)
     #   hawk DSC08741 soaring, DSC08665 perched, DSC08666 taking off (5 Oct)
-    "red-tailed-hawk": ["red-tailed-hawk-4.jpg", "red-tailed-hawk.jpg", "red-tailed-hawk-2.jpg", "red-tailed-hawk-3.jpg",
+    "red-tailed-hawk": ["red-tailed-hawk-4.jpg", "red-tailed-hawk.jpg",
                         "red-tailed-hawk-6.jpg"],
 
     # 13 Aug 2026, an outing with no eBird checklist (~/Downloads/owie, DSC06960)
@@ -105,11 +104,11 @@ PHOTOS = {
                               "asian-green-bee-eater-3.jpg", "asian-green-bee-eater-4.jpg"],
     "black-winged-stilt": "black-winged-stilt.jpg",
     "brahminy-kite": ["brahminy-kite-3.jpg", "brahminy-kite.jpg", "brahminy-kite-2.jpg", "brahminy-kite-4.jpg", "brahminy-kite-5.jpg"],
-    "eurasian-coot": ["eurasian-coot-2.jpg", "eurasian-coot.jpg"],
-    "greater-coucal": ["greater-coucal.jpg", "greater-coucal-2.jpg"],
+    "eurasian-coot": ["eurasian-coot-2.jpg"],
+    "greater-coucal": ["greater-coucal.jpg"],
     "medium-egret": ["medium-egret.jpg", "medium-egret-2.jpg"],
     "asian-openbill": ["asian-openbill.jpg", "asian-openbill-2.jpg", "asian-openbill-3.jpg"],
-    "painted-stork": ["painted-stork.jpg", "painted-stork-2.jpg"],
+    "painted-stork": ["painted-stork-2.jpg"],
     "scaly-breasted-munia": "scaly-breasted-munia.jpg",
     "indian-spot-billed-duck": ["indian-spot-billed-duck.jpg", "indian-spot-billed-duck-2.jpg", "indian-spot-billed-duck-3.jpg"],
     "white-breasted-waterhen": ["white-breasted-waterhen.jpg", "white-breasted-waterhen-2.jpg"],
@@ -146,7 +145,7 @@ PHOTOS = {
     #   little-cormorant-2 00860 · gray-heron 00836 · gray-headed-swamphen-4 00840 · eurasian-coot-2 00843
     #   house-crow 00850 · common-kingfisher 00905 · common-kingfisher-2 00898 · glossy-ibis 00932
     #   glossy-ibis-2 00958 · oriental-darter 00971 · purple-rumped-sunbird-3 00994 · medium-egret-2 01016
-    "bald-eagle": ["bald-eagle.jpg", "bald-eagle-2.jpg"],
+    "bald-eagle": ["bald-eagle.jpg"],
     "eastern-cattle-egret": ["eastern-cattle-egret.jpg"],   # DSC00923. NOT DSC01038 (taking off): kept off the site for a competition
     # DSC00761, 00737, 00719
     "purple-sunbird": ["purple-sunbird.jpg", "purple-sunbird-2.jpg", "purple-sunbird-3.jpg"],
@@ -200,7 +199,6 @@ PHOTO_TAGS = {
     "northern-cardinal.jpg": "male",
     "northern-cardinal-2.jpg": "male",
     "american-goldfinch-sunflower.jpg": "male",
-    "american-goldfinch-branch.jpg": "male",
     "american-goldfinch-blue.jpg": "male",
     "american-goldfinch-flight.jpg": "male",
     "american-goldfinch-feeding.jpg": "male",
@@ -217,8 +215,6 @@ PHOTO_TAGS = {
     "purple-rumped-sunbird-3.jpg": "male",
     "pied-bushchat.jpg": "male",
     "oriental-magpie-robin.jpg": "male",
-    "purple-rumped-sunbird.jpg": "female",
-    "purple-rumped-sunbird-2.jpg": "female",
     "red-bellied-woodpecker.jpg": "female",
     "common-kingfisher.jpg": "female",
     "common-kingfisher-2.jpg": "male and female",
@@ -234,7 +230,6 @@ PHOTO_TAGS = {
     "mallard-2.jpg": "male and female",
     "mallard-3.jpg": "male and female",
     "black-kite.jpg": "juvenile",
-    "black-kite-2.jpg": "juvenile",
 }
 
 # Your about-page portrait. Drop the file directly into images/ (not
@@ -297,8 +292,6 @@ HOME_PER_SPECIES = 2
 # another; use HOME_EXCLUDE below to hide a whole bird.
 HOME_HIDE_PHOTOS = [
     "black-winged-kite.jpg",      # the bird is a speck in a gray sky
-    "black-winged-kite-2.jpg",    # same scene
-    "red-tailed-hawk-3.jpg",      # the takeoff shot -- kept on the hawk's own page
     # Full versions of photos that have a "-crop" -- the crop goes on the homepage instead
     "belted-kingfisher.jpg",
     "tufted-titmouse.jpg",
@@ -325,7 +318,6 @@ HOME_HIDE_PHOTOS = [
     "white-naped-woodpecker-2.jpg", "white-naped-woodpecker-3.jpg", "black-drongo-5.jpg",
     "western-marsh-harrier-2.jpg", "western-marsh-harrier-3.jpg", "coppersmith-barbet-2.jpg",
     "little-grebe-3.jpg", "purple-heron-4.jpg",
-    "white-browed-wagtail.jpg",    # the old one on the ground; the new main one can show
     "red-bellied-woodpecker.jpg",  # the vertical one, 27 Dec
     "chestnut-tailed-starling.jpg", "garganey.jpg", "lesser-whistling-duck.jpg",   # 27 Dec
     "coppersmith-barbet.jpg",     # its crop shows instead
