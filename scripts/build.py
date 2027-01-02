@@ -1164,12 +1164,12 @@ def build_species_detail():
 
         body = """
 <div class="wrap" style="padding-top:20px">
-  <div class="crumb"><a href="/species.html">Species</a> / <a href="/species.html#%s">%s</a> / %s</div>
+  <div class="crumb"><a href="/species.html">Species</a> / <a href="/species.html#%s">%s</a><span class="crumb-here"> / %s</span></div>
 </div>
 <div class="wrap" style="padding-top:14px;padding-bottom:14px">
   <h1 style="margin:0">%s</h1>
   <div style="font-style:italic;color:color-mix(in srgb, var(--color-text) 55%%, transparent)">%s</div>
-  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+  <div class="sp-facts">
     <span class="tag tag-neutral">first seen %d</span>
     <span class="tag tag-accent">%d observation%s</span>
   </div>

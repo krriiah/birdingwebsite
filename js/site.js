@@ -284,12 +284,14 @@
     var loadToken = 0;
     var full = null;   // the full-size copy of the photo showing: {url, width, state}
     var size = null;
+    var phone = window.matchMedia("(max-width: 640px), (max-height: 500px) and (orientation: landscape)");   // as in css/site.css
     function fit() {
       if (!size) return;
       var cs = getComputedStyle(box);
-      // less 2px for the photo box's 1px border
-      var maxW = Math.min(920, window.innerWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) - 2;
-      var maxH = Math.min(window.innerHeight * 0.64, 620);
+      // desktop: less 2px for the photo box's 1px border. Phones have no border,
+      // and the photo may fill all the space above the caption.
+      var maxW = Math.min(920, window.innerWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) - (phone.matches ? 0 : 2);
+      var maxH = phone.matches ? window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) : Math.min(window.innerHeight * 0.64, 620);
       var s = Math.min(maxW / size[0], maxH / size[1], 1);
       imgEl.style.width = Math.round(size[0] * s) + "px";
       imgEl.style.height = Math.round(size[1] * s) + "px";
