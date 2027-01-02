@@ -1381,7 +1381,7 @@ def build_about():
     %s%s
   </figure>
   <div class="about-copy">
-    <h1>amateur bird observer.</h1>
+    <h1>amateur bird observer</h1>
     <p>I'm Krish, an economics student at Penn State. %d species logged on eBird so far, split between Bengaluru, New York, and Pennsylvania. Sightings come from eBird, the photos are mine, and I add more whenever I remember to empty my SD card.</p>
   </div>
 </div>

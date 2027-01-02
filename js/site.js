@@ -265,6 +265,7 @@
       box.classList.add("is-open");
       box.setAttribute("aria-hidden", "false");
       closeBtn.focus();
+      if (img) showHint();
     }
 
     // Opening a photo without a jump: size the frame for the photo straight
@@ -293,7 +294,12 @@
       // zoomed in before the sharp copy is here: the focus brackets hunt
       if (full.state === "ready") settle(photoEl, "is-sharpening", true);
       else if (full.swap) seek(photoEl, "is-sharpening");
-      if (full.state === "ready") { if (full.swap && imgEl.getAttribute("src") !== full.url) imgEl.src = full.url; return; }
+      if (full.state === "ready") {
+        if (full.swap && imgEl.getAttribute("src") !== full.url) imgEl.src = full.url;
+        if (stageOpen()) { settle(stage, "is-sharpening", true); if (stageImg.getAttribute("src") !== full.url) stageImg.src = full.url; }
+        return;
+      }
+      if (stageOpen()) seek(stage, "is-sharpening");
       if (full.state) return;
       full.state = "loading";
       var mine = full, my = loadToken;
@@ -305,7 +311,7 @@
         if (my === loadToken && full === mine) sharpen(false);
       }, function () {
         mine.state = "";
-        if (full === mine) settle(photoEl, "is-sharpening", false);
+        if (full === mine) { settle(photoEl, "is-sharpening", false); settle(stage, "is-sharpening", false); }
       });   // no luck: the normal photo stays
     }
     function load(el, normal) {
@@ -360,7 +366,11 @@
       photoEl.classList.remove("is-loading", "is-sharpening", "is-locked");
       blank(true);
     }
-    window.addEventListener("resize", function () { if (box.classList.contains("is-open")) fit(); });
+    window.addEventListener("resize", function () {
+      if (!box.classList.contains("is-open")) return;
+      fit();
+      if (stageOpen()) refitStage();
+    });
 
     function close() {
       unzoom();
@@ -398,7 +408,7 @@
 
     // Desktop zoom: click the photo to zoom in on that spot, move the mouse to
     // look around, click again to zoom back out. It zooms until one photo pixel
-    // is one screen pixel, within 2x to 4x. Phones keep their own pinch-zoom.
+    // is one screen pixel, within 2x to 4x. Phones get the full-screen zoom below.
     var canZoom = window.matchMedia("(min-width: 641px) and (hover: hover)");
     function aim(e) {
       var r = photoEl.getBoundingClientRect();
@@ -407,13 +417,14 @@
       imgEl.style.transformOrigin = x + "% " + y + "%";
     }
     function unzoom() {
+      closeStage();
       photoEl.classList.remove("is-zoomed", "is-sharpening");
       imgEl.style.transform = "";
       imgEl.style.transformOrigin = "";
     }
     imgEl.addEventListener("click", function (e) {
-      if (!canZoom.matches || !photoEl.classList.contains("has-photo")) return;
-      if (photoEl.classList.contains("is-loading")) return;   // wait for the sharp photo
+      if (!photoEl.classList.contains("has-photo") || photoEl.classList.contains("is-loading")) return;   // wait for the sharp photo
+      if (!canZoom.matches) { if (!moved) tapZoom(e.clientX, e.clientY); return; }
       if (photoEl.classList.contains("is-zoomed")) { unzoom(); return; }
       var pixels = full ? full.width : imgEl.naturalWidth;
       var scale = Math.min(4, Math.max(2, pixels / imgEl.offsetWidth / (window.devicePixelRatio || 1)));
@@ -422,13 +433,200 @@
       aim(e);
       imgEl.style.transform = "scale(" + scale + ")";
     });
-    // Phones: two fingers down means a pinch-zoom is starting.
-    imgEl.addEventListener("touchstart", function (e) {
-      if (e.touches.length > 1 && !photoEl.classList.contains("is-loading")) sharpen(true);
-    }, { passive: true });
     imgEl.addEventListener("mousemove", function (e) {
       if (photoEl.classList.contains("is-zoomed")) aim(e);
     });
+
+    // — phone zoom — tap the photo and it fills the whole screen, zoomed in on
+    // that spot: one finger looks around, two fingers zoom, a tap goes back.
+    // Pinching the photo opens it too. Not zoomed in, a sideways swipe changes photo.
+    // The stage's photo is laid out to just fit the screen (base), then moved and
+    // enlarged by view: x and y are its top-left corner, s is the enlargement.
+    var stage = document.createElement("div");
+    stage.className = "lb-stage";
+    stage.setAttribute("aria-hidden", "true");
+    var stageImg = document.createElement("img");
+    stageImg.alt = "";
+    stage.appendChild(stageImg);
+    box.appendChild(stage);
+    addFocus(stage);
+    var hint = document.createElement("span");
+    hint.className = "lb-hint";
+    hint.setAttribute("aria-hidden", "true");
+    hint.textContent = "Tap to zoom";
+    photoEl.appendChild(hint);
+
+    var base = null, view = { x: 0, y: 0, s: 1 };
+    var openedAt = 0, glide = 0, hintTimer = 0;
+    var moved = false;      // this touch was a drag, pinch or swipe, not a tap
+    var fingers = null;     // where the fingers were at the last touch event
+    var swipe = null;       // where a one-finger touch on the normal photo began
+    var speed = { x: 0, y: 0, t: 0 };
+
+    function stageOpen() { return stage.classList.contains("is-open"); }
+    function layStage() {
+      var W = stage.clientWidth, H = stage.clientHeight, k = Math.min(W / size[0], H / size[1]);
+      base = { W: W, H: H, w: size[0] * k, h: size[1] * k };
+      stageImg.style.width = base.w + "px";
+      stageImg.style.height = base.h + "px";
+    }
+    // Filling the screen, and at least 2.5x; then up to twice life size.
+    function tapScale() { return Math.min(6, Math.max(2.5, base.W / base.w, base.H / base.h)); }
+    function maxScale() {
+      var pixels = full ? full.width : stageImg.naturalWidth;
+      return Math.max(tapScale() * 1.5, 2 * pixels / base.w / (window.devicePixelRatio || 1));
+    }
+    // Keep the photo's edges at or beyond the screen's, or centre it if it's smaller.
+    function keepIn(pos, photo, screen) {
+      return photo <= screen ? (screen - photo) / 2 : Math.min(0, Math.max(screen - photo, pos));
+    }
+    function paint(smooth) {
+      view.x = keepIn(view.x, base.w * view.s, base.W);
+      view.y = keepIn(view.y, base.h * view.s, base.H);
+      stageImg.style.transition = smooth ? "transform .25s ease" : "none";
+      stageImg.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + view.s + ")";
+    }
+    // Open exactly over the photo as it sits now, so it grows out of its place.
+    function openStage() {
+      if (!size) return false;
+      var r = imgEl.getBoundingClientRect();
+      hideHint();
+      stageImg.src = imgEl.currentSrc || imgEl.src;
+      stage.classList.add("is-open");
+      openedAt = Date.now();
+      layStage();
+      view = { x: r.left, y: r.top, s: r.width / base.w };
+      stageImg.style.transition = "none";
+      stageImg.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + view.s + ")";
+      stageImg.getBoundingClientRect();   // start the growing from here
+      sharpen(true);
+      return true;
+    }
+    function tapZoom(cx, cy) {
+      var r = imgEl.getBoundingClientRect();
+      if (!openStage()) return;
+      view.s = tapScale();
+      view.x = base.W / 2 - (cx - r.left) / r.width * base.w * view.s;
+      view.y = base.H / 2 - (cy - r.top) / r.height * base.h * view.s;
+      paint(true);
+    }
+    function closeStage() {
+      cancelAnimationFrame(glide);
+      fingers = null;
+      stage.classList.remove("is-open", "is-sharpening", "is-locked");
+      stageImg.removeAttribute("src");
+    }
+    // The phone was turned: stay on the same spot of the photo.
+    function refitStage() {
+      var u = (base.W / 2 - view.x) / (base.w * view.s), v = (base.H / 2 - view.y) / (base.h * view.s);
+      cancelAnimationFrame(glide);
+      layStage();
+      view.s = Math.min(maxScale(), Math.max(1, view.s));
+      view.x = base.W / 2 - u * base.w * view.s;
+      view.y = base.H / 2 - v * base.h * view.s;
+      paint(false);
+    }
+    function readFingers(touches) {
+      var a = touches[0], b = touches[1];
+      if (!a) return null;
+      if (!b) return { n: 1, x: a.clientX, y: a.clientY, d: 0 };
+      return { n: 2, x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2,
+               d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
+    }
+    // After a flick the photo glides on a little, like a phone's own photo app.
+    function startGlide() {
+      if (Date.now() - speed.t > 60) return;
+      var last = performance.now();
+      (function step(now) {
+        var dt = Math.min(32, Math.max(0, now - last));
+        last = now;
+        view.x += speed.x * dt; view.y += speed.y * dt;
+        speed.x *= Math.pow(.995, dt); speed.y *= Math.pow(.995, dt);
+        paint(false);
+        if (Math.hypot(speed.x, speed.y) > .03) glide = requestAnimationFrame(step);
+      })(last);
+    }
+
+    box.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 1) moved = false;
+      if (stageOpen()) {
+        cancelAnimationFrame(glide);
+        speed = { x: 0, y: 0, t: 0 };
+        fingers = readFingers(e.touches);
+        fingers.x0 = fingers.x; fingers.y0 = fingers.y;
+        if (fingers.n > 1) moved = true;
+        return;
+      }
+      swipe = null;
+      if (!photoEl.contains(e.target) || !photoEl.classList.contains("has-photo")) return;
+      if (e.touches.length === 1) {
+        if (!photoEl.classList.contains("is-zoomed")) swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      } else {
+        moved = true;
+        if (!canZoom.matches && !photoEl.classList.contains("is-loading") && openStage()) fingers = readFingers(e.touches);
+      }
+    }, { passive: true });
+    box.addEventListener("touchmove", function (e) {
+      if (!stageOpen()) {
+        if (swipe && Math.hypot(e.touches[0].clientX - swipe.x, e.touches[0].clientY - swipe.y) > 10) moved = true;
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      var now = readFingers(e.touches), was = fingers;
+      if (!was || was.n !== now.n) { fingers = now; return; }
+      now.x0 = was.x0; now.y0 = was.y0;
+      // a finger is never perfectly still: under 8px is still a tap
+      if (!moved && Math.hypot(now.x - now.x0, now.y - now.y0) < 8) return;
+      moved = true;
+      if (now.n === 2 && was.d) {
+        var s = Math.min(maxScale(), Math.max(.6, view.s * now.d / was.d));
+        // the spot between the fingers stays between the fingers
+        view.x = was.x - (was.x - view.x) * s / view.s;
+        view.y = was.y - (was.y - view.y) * s / view.s;
+        view.s = s;
+      } else {
+        var t = Date.now(), dt = Math.max(1, t - (speed.t || t - 16));
+        speed = { x: (now.x - was.x) / dt, y: (now.y - was.y) / dt, t: t };
+      }
+      view.x += now.x - was.x;
+      view.y += now.y - was.y;
+      fingers = now;
+      paint(false);
+    }, { passive: false });
+    box.addEventListener("touchend", function (e) {
+      if (stageOpen()) {
+        fingers = readFingers(e.touches);
+        if (fingers) { speed.t = 0; fingers.x0 = fingers.x; fingers.y0 = fingers.y; return; }
+        if (!moved) return;                       // a tap: the click below closes it
+        if (view.s < 1) closeStage();             // pinched smaller than the screen
+        else startGlide();
+        return;
+      }
+      if (!swipe || e.touches.length || !current) return;
+      var dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy) && groups[current].length > 1) show(current, index + (dx < 0 ? 1 : -1));
+    });
+    box.addEventListener("touchcancel", function () { swipe = null; fingers = null; });
+    stage.addEventListener("click", function () {
+      // the second tap of a double-tap must not close what the first one opened
+      if (!moved && Date.now() - openedAt > 400) closeStage();
+    });
+
+    // "Tap to zoom", on the first photo ever opened on this phone.
+    function showHint() {
+      if (canZoom.matches) return;
+      try {
+        if (localStorage.getItem("zoom-hint")) return;
+        localStorage.setItem("zoom-hint", "1");
+      } catch (e) { return; }
+      hint.classList.add("is-on");
+      hintTimer = setTimeout(hideHint, 4500);
+    }
+    function hideHint() {
+      clearTimeout(hintTimer);
+      hint.classList.remove("is-on");
+    }
 
     closeBtn.addEventListener("click", close);
     box.addEventListener("click", function (e) { if (e.target === box) close(); });
@@ -436,7 +634,7 @@
     nextBtn.addEventListener("click", function () { if (current) show(current, index + 1); });
     document.addEventListener("keydown", function (e) {
       if (!box.classList.contains("is-open")) return;
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") { if (stageOpen()) closeStage(); else close(); }
       if (e.key === "ArrowLeft" && current) show(current, index - 1);
       if (e.key === "ArrowRight" && current) show(current, index + 1);
       // Keep Tab inside the open lightbox, so you can't tab off into the
