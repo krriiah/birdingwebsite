@@ -31,6 +31,7 @@ import sys
 GROUPS = {
     "Ducks & Geese": ["Canada Goose", "Wood Duck", "Indian Spot-billed Duck", "Mallard", "American Black Duck",
                       "Hooded Merganser", "Lesser Whistling-Duck", "Garganey", "Northern Shoveler"],
+    "Pheasants & Junglefowl": ["Gray Junglefowl"],
     "Pigeons & Doves": ["Rock Pigeon", "Spotted Dove", "Mourning Dove"],
     "Cuckoos & Coucals": ["Greater Coucal", "Asian Koel"],
     "Swifts & Hummingbirds": ["Little Swift", "Asian Palm Swift", "Ruby-throated Hummingbird", "Rufous Hummingbird"],
@@ -42,13 +43,14 @@ GROUPS = {
     "Herons, Egrets & Ibis": ["Little Egret", "Indian Pond-Heron", "Medium Egret", "Purple Heron", "Black-headed Ibis",
                              "Glossy Ibis", "Gray Heron", "Eastern Cattle-Egret"],
     "Raptors & Owls": ["Turkey Vulture", "Black-winged Kite", "Shikra", "Cooper's Hawk", "Red-tailed Hawk", "Black Kite",
-                       "Brahminy Kite", "Bald Eagle", "Spotted Owlet", "Western Marsh Harrier"],
+                       "Brahminy Kite", "Bald Eagle", "Spotted Owlet", "Western Marsh Harrier", "Booted Eagle"],
     "Bee-eaters, Kingfishers, Hornbills & Barbets": ["Indian Gray Hornbill", "Asian Green Bee-eater",
                                                       "White-throated Kingfisher", "Common Kingfisher", "Belted Kingfisher", "White-cheeked Barbet",
                                                       "Blue-tailed Bee-eater", "Pied Kingfisher", "Coppersmith Barbet"],
     "Woodpeckers": ["Red-bellied Woodpecker", "Downy Woodpecker", "White-naped Woodpecker"],
     "Parakeets": ["Rose-ringed Parakeet", "Plum-headed Parakeet"],
-    "Orioles, Ioras, Drongos & Shrikes": ["Indian Golden Oriole", "Common Iora", "Black Drongo", "Ashy Drongo", "Brown Shrike"],
+    "Orioles, Ioras, Drongos & Shrikes": ["Indian Golden Oriole", "Common Iora", "Black Drongo", "Ashy Drongo", "Brown Shrike",
+                                          "Spot-breasted Fantail"],
     "Crows & Jays": ["Blue Jay", "Rufous Treepie", "House Crow", "American Crow", "Large-billed Crow"],
     "Tits & Larks": ["Black-capped Chickadee", "Tufted Titmouse", "Asian Tit", "Jerdon's Bushlark"],
     "Swallows": ["Barn Swallow", "Eastern Red-rumped Swallow"],
@@ -57,8 +59,9 @@ GROUPS = {
     "Nuthatches": ["White-breasted Nuthatch"],
     "Starlings, Mynas & Thrushes": ["European Starling", "Common Myna", "Gray Catbird", "Eastern Bluebird",
                                      "American Robin", "Oriental Magpie-Robin", "Pied Bushchat",
-                                     "Chestnut-tailed Starling", "Jungle Myna"],
-    "Sparrows, Wagtails & Waxwings": ["House Sparrow", "White-browed Wagtail", "Gray Wagtail", "Cedar Waxwing"],
+                                     "Chestnut-tailed Starling", "Jungle Myna", "Rosy Starling", "Bluethroat"],
+    "Sparrows, Wagtails & Waxwings": ["House Sparrow", "White-browed Wagtail", "Gray Wagtail", "Cedar Waxwing",
+                                      "White Wagtail", "Western Yellow Wagtail", "Paddyfield Pipit"],
     "New World Sparrows & Finches": ["House Finch", "American Goldfinch", "Song Sparrow", "Chipping Sparrow", "White-throated Sparrow"],
     "Cardinals & Blackbirds": ["Northern Cardinal", "Red-winged Blackbird", "Rusty Blackbird", "Common Grackle"],
     "Sunbirds, Flowerpeckers & Munias": ["Pale-billed Flowerpecker", "Purple-rumped Sunbird", "Purple Sunbird", "Loten's Sunbird",
@@ -84,6 +87,9 @@ EXTRA_SIGHTINGS = [
     # approximate: they just place each bird next to its closest relative.
     ("Wood Sandpiper", "Tringa glareola", 6180, "2026-12-25", "Mullur Kere", 1),   # DSC01370
     ("Ashy Drongo", "Dicrurus leucophaeus", 20540, "2026-12-25", "Mullur Kere", 1),   # DSC01333
+    # Confirmed from the photos, 2 Jan
+    ("Paddyfield Pipit", "Anthus rufulus", 31998, "2026-12-31", "Bellandur Kere", 1),   # DSC02766
+    ("Wood Sandpiper", "Tringa glareola", 6178, "2026-12-31", "Bellandur Kere", 1),   # DSC02851
 ]
 
 # Sightings logged on eBird under the wrong bird, corrected here from the photos (Krish

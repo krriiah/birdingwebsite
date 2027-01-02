@@ -47,18 +47,19 @@ PHOTOS = {
     "red-whiskered-bulbul": ["red-whiskered-bulbul.jpg"],
     "indian-pond-heron": ["indian-pond-heron.jpg", "indian-pond-heron-3.jpg"],
     "purple-heron": ["purple-heron.jpg", "purple-heron-2.jpg", "purple-heron-4.jpg"],
-    "pied-bushchat": "pied-bushchat.jpg",
+    "pied-bushchat": ["pied-bushchat.jpg", "pied-bushchat-2.jpg", "pied-bushchat-3.jpg",
+                      "pied-bushchat-4-crop.jpg", "pied-bushchat-4.jpg"],
     "black-drongo": ["black-drongo-4.jpg",
-                     "black-drongo-5.jpg", "black-drongo-6.jpg"],
+                     "black-drongo-5.jpg", "black-drongo-6.jpg", "black-drongo-7.jpg"],
     "common-myna": "common-myna.jpg",
-    "great-cormorant": "great-cormorant.jpg",
+    "great-cormorant": ["great-cormorant.jpg", "great-cormorant-2.jpg"],
     "purple-rumped-sunbird": ["purple-rumped-sunbird-3.jpg", "purple-rumped-sunbird-4.jpg"],
 
     # Saul Kere, 17 May 2026 + Valley School / Aadarsh Palm Retreat, 24 May 2026
     # 1 = adult passing a berry to a begging juvenile; 2 = the pair again
     "white-cheeked-barbet": ["white-cheeked-barbet.jpg", "white-cheeked-barbet-2.jpg",
                              "white-cheeked-barbet-3.jpg"],
-    "rose-ringed-parakeet": ["rose-ringed-parakeet.jpg", "rose-ringed-parakeet-2.jpg"],
+    "rose-ringed-parakeet": ["rose-ringed-parakeet.jpg", "rose-ringed-parakeet-2.jpg", "rose-ringed-parakeet-4.jpg"],
     "spotted-dove": ["spotted-dove-2.jpg", "spotted-dove-3.jpg"],
     "oriental-magpie-robin": "oriental-magpie-robin.jpg",
     "black-winged-kite": ["black-winged-kite.jpg"],
@@ -101,10 +102,11 @@ PHOTOS = {
     # on eBird (~/Desktop/ebird photos). Left out: "bee eater 2" (two small birds on the
     # same perch as -2, buildings behind).
     "asian-green-bee-eater": ["asian-green-bee-eater.jpg", "asian-green-bee-eater-2.jpg",
-                              "asian-green-bee-eater-3.jpg", "asian-green-bee-eater-4.jpg"],
-    "black-winged-stilt": "black-winged-stilt.jpg",
+                              "asian-green-bee-eater-3.jpg", "asian-green-bee-eater-4.jpg",
+                              "asian-green-bee-eater-5.jpg", "asian-green-bee-eater-6.jpg"],
+    "black-winged-stilt": ["black-winged-stilt.jpg", "black-winged-stilt-2.jpg"],
     "brahminy-kite": ["brahminy-kite-3.jpg", "brahminy-kite.jpg", "brahminy-kite-2.jpg", "brahminy-kite-4.jpg", "brahminy-kite-5.jpg"],
-    "eurasian-coot": ["eurasian-coot-2.jpg"],
+    "eurasian-coot": ["eurasian-coot-2.jpg", "eurasian-coot-3.jpg"],
     "greater-coucal": ["greater-coucal.jpg"],
     "medium-egret": ["medium-egret.jpg", "medium-egret-2.jpg"],
     "asian-openbill": ["asian-openbill.jpg", "asian-openbill-2.jpg", "asian-openbill-3.jpg"],
@@ -157,18 +159,18 @@ PHOTOS = {
     "common-kingfisher": ["common-kingfisher-3.jpg", "common-kingfisher.jpg", "common-kingfisher-2.jpg",
         # 26 Dec evening: on the lilies DSC01837, 01714, 01786, 01798; by the fountain 01679
         "common-kingfisher-4.jpg", "common-kingfisher-5.jpg",
-        "common-kingfisher-6.jpg", "common-kingfisher-7.jpg"],
+        "common-kingfisher-6.jpg", "common-kingfisher-7.jpg", "common-kingfisher-8.jpg"],
     "glossy-ibis": ["glossy-ibis.jpg", "glossy-ibis-2.jpg", "glossy-ibis-3.jpg"],
-    "oriental-darter": ["oriental-darter.jpg"],
+    "oriental-darter": ["oriental-darter.jpg", "oriental-darter-2.jpg"],
     # 24 Dec evening (Saul Kere) and 25 Dec 2026 (Mullur Kere) -- Sony a6700, from ~/photo picks.
     # DSC numbers: bronze-winged-jacana 01054 · pied-kingfisher 01124 · chestnut-tailed-starling 01238 · white-naped-woodpecker 01286 · white-naped-woodpecker-2 01318 · white-naped-woodpecker-3 01299 · coppersmith-barbet 01352 · coppersmith-barbet-2 01407 · jungle-myna 01383
     #   western-marsh-harrier 01498 · western-marsh-harrier-2 01494 · western-marsh-harrier-3 01482 · lesser-whistling-duck 01640 · garganey 01647 · northern-shoveler 01623 · northern-shoveler-2 01581
     #   purple-heron-4 01051 · black-drongo-4 01122 · black-drongo-5 01659 · white-breasted-waterhen-2 01134 · white-browed-wagtail-2 01209 · little-grebe-2 01536 · little-grebe-3 01523 · indian-spot-billed-duck-3 01638 · black-kite-4 01616
-    "wood-sandpiper": ["wood-sandpiper.jpg"],   # DSC01370
-    "ashy-drongo": ["ashy-drongo.jpg"],   # DSC01333; glossy-ibis-3 is DSC01125
+    "wood-sandpiper": ["wood-sandpiper.jpg", "wood-sandpiper-2.jpg"],   # DSC01370
+    "ashy-drongo": ["ashy-drongo.jpg", "ashy-drongo-2.jpg"],   # DSC01333; glossy-ibis-3 is DSC01125
     # 27 Dec 2026, Saul Kere: bronze-winged-jacana-2 02219 · indian-golden-oriole 02008 · indian-golden-oriole-2 01985 · blue-tailed-bee-eater 01943 · indian-pond-heron-3 01964 · gray-wagtail 02191 · brown-shrike 02117 · pied-kingfisher-2 02226 · spotted-dove-2 02069 · spotted-dove-3 02096 · gray-heron-2 02111 · black-drongo-6 01861 · purple-rumped-sunbird-4 02220
-    "indian-golden-oriole": ["indian-golden-oriole.jpg", "indian-golden-oriole-2.jpg"],
-    "blue-tailed-bee-eater": ["blue-tailed-bee-eater.jpg"],
+    "indian-golden-oriole": ["indian-golden-oriole.jpg", "indian-golden-oriole-2.jpg", "indian-golden-oriole-3.jpg"],
+    "blue-tailed-bee-eater": ["blue-tailed-bee-eater.jpg", "blue-tailed-bee-eater-2.jpg"],
     "gray-wagtail": ["gray-wagtail.jpg"],
     "brown-shrike": ["brown-shrike.jpg"],
     "barn-swallow": ["barn-swallow.jpg"],   # DSC01912
@@ -184,6 +186,28 @@ PHOTOS = {
     "lesser-whistling-duck": ["lesser-whistling-duck.jpg"],
     "garganey": ["garganey.jpg"],
     "northern-shoveler": ["northern-shoveler.jpg", "northern-shoveler-2.jpg"],
+
+    # 27 Dec 2026 - 1 Jan 2027, picked by Krish on 2 Jan. DSC numbers of these and of the
+    # extra photos added to other birds above the same day:
+    #   pied-bushchat-2 02242 · pied-bushchat-3 02682 · pied-bushchat-4 02709 · pied-bushchat-4-crop 02709
+    #   black-headed-ibis 02247 · black-headed-ibis-crop 02247 · asian-green-bee-eater-5 02325 · asian-green-bee-eater-6 02475
+    #   blue-tailed-bee-eater-2 02354 · indian-golden-oriole-3 02378 · asian-tit 02408 · rosy-starling 02421
+    #   indian-white-eye 02458 · indian-white-eye-crop 02458 · lotens-sunbird 02472 · lotens-sunbird-crop 02472
+    #   common-tailorbird 02493 · ashy-drongo-2 02507 · common-kingfisher-8 02657 · white-wagtail 02720
+    #   white-wagtail-crop 02720 · black-drongo-7 02741 · paddyfield-pipit 02766 · paddyfield-pipit-crop 02766
+    #   western-yellow-wagtail 02841 · western-yellow-wagtail-crop 02841 · wood-sandpiper-2 02851 · black-winged-stilt-2 02854
+    #   booted-eagle 02900 · oriental-darter-2 02955 · great-cormorant-2 02960 · eurasian-coot-3 02993
+    #   rose-ringed-parakeet-4 03012
+    "black-headed-ibis": ["black-headed-ibis-crop.jpg", "black-headed-ibis.jpg"],
+    "booted-eagle": ["booted-eagle.jpg"],
+    "asian-tit": ["asian-tit.jpg"],
+    "common-tailorbird": ["common-tailorbird.jpg"],
+    "indian-white-eye": ["indian-white-eye-crop.jpg", "indian-white-eye.jpg"],
+    "rosy-starling": ["rosy-starling.jpg"],
+    "lotens-sunbird": ["lotens-sunbird-crop.jpg", "lotens-sunbird.jpg"],
+    "western-yellow-wagtail": ["western-yellow-wagtail-crop.jpg", "western-yellow-wagtail.jpg"],
+    "white-wagtail": ["white-wagtail-crop.jpg", "white-wagtail.jpg"],
+    "paddyfield-pipit": ["paddyfield-pipit-crop.jpg", "paddyfield-pipit.jpg"],
 
     # "-crop" files are closer crops you okayed (2 Nov) of a photo whose bird was small in the
     # frame; the full photo always follows on the bird's page. Only a main photo or a
@@ -229,6 +253,11 @@ PHOTO_TAGS = {
     "mallard.jpg": "male and female",
     "mallard-2.jpg": "male and female",
     "mallard-3.jpg": "male and female",
+    "pied-bushchat-2.jpg": "male",
+    "pied-bushchat-3.jpg": "female",
+    "pied-bushchat-4-crop.jpg": "female",
+    "pied-bushchat-4.jpg": "female",
+    "rose-ringed-parakeet-4.jpg": "male",
     "black-kite.jpg": "juvenile",
 }
 
@@ -330,6 +359,10 @@ HOME_HIDE_PHOTOS = [
     "gray-heron-2.jpg", "black-drongo-6.jpg", "purple-rumped-sunbird-4.jpg",
     "brown-shrike.jpg", "indian-golden-oriole.jpg", "gray-wagtail.jpg", "barn-swallow.jpg",
     "red-wattled-lapwing-3.jpg",   # the pair on the rocks, 26 Dec
+    # 2 Jan: full versions whose crop shows instead
+    "black-headed-ibis.jpg", "indian-white-eye.jpg", "lotens-sunbird.jpg",
+    "western-yellow-wagtail.jpg", "white-wagtail.jpg", "paddyfield-pipit.jpg",
+    "black-winged-stilt-2.jpg",   # the bird is small
     "mallard-2.jpg",              # the swimming pair; the blue-wing one (-3) stays
 ]
 
