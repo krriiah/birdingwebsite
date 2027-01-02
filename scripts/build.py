@@ -690,6 +690,12 @@ def photo_tag(filename):
     return " and ".join(words).capitalize()
 
 
+def tag_html(f):
+    """The label on the big photo: one coloured sign and word per tag (.sx in css/site.css)."""
+    return "".join('<span class="sx sx-%s">%s</span>' % (w.lower(), w.capitalize())
+                   for w in (photo_tag(f) or "").split(" and ") if w)
+
+
 def tag_data(filename):
     """' data-tag="Male"' for the full-screen view, or '' if the photo has no tag."""
     tag = photo_tag(filename)
@@ -1151,7 +1157,7 @@ def build_species_detail():
             hero_html = '<a class="photo-link" href="/species/%s.html" %s data-label="%s" data-name="%s" data-when="%s" data-img="%s"%s>%s%s</a>\n  %s' % (
                 sp["slug"], hero_trigger, hero_label, escape(sp["name"]), photo_when(hero_img),
                 escape(img_url(hero_img), True), size_data(hero_img), photo(sp["name"], key=sp["slug"], aria_hidden=False),
-                '<span class="sp-tag"%s>%s</span>' % ("" if photo_tag(hero_img) else " hidden", photo_tag(hero_img)), strip)
+                '<span class="sp-tag"%s>%s</span>' % ("" if photo_tag(hero_img) else " hidden", tag_html(hero_img)), strip)
         else:
             # No photo yet: a slim note, not a tall empty box.
             hero_html = '<div class="sp-nophoto">Not photographed yet</div>'

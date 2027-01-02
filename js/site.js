@@ -189,8 +189,17 @@
         hero.alt = thumb.getAttribute("data-name") || "";
         if (hero.complete) settle(hero.parentNode, "is-waiting", true); else seek(hero.parentNode, "is-waiting");
         if (tagEl) {
-          tagEl.textContent = thumb.getAttribute("data-tag") || "";
-          tagEl.hidden = !tagEl.textContent;
+          // same pieces as tag_html() in scripts/build.py
+          var tag = thumb.getAttribute("data-tag") || "";
+          tagEl.textContent = "";
+          tag.split(" and ").forEach(function (word) {
+            if (!word) return;
+            var piece = document.createElement("span");
+            piece.className = "sx sx-" + word.toLowerCase();
+            piece.textContent = word.charAt(0).toUpperCase() + word.slice(1);
+            tagEl.appendChild(piece);
+          });
+          tagEl.hidden = !tag;
         }
         reveal(thumb);
       });
