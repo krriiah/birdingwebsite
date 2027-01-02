@@ -47,12 +47,13 @@ PHOTOS = {
     "red-whiskered-bulbul": ["red-whiskered-bulbul.jpg"],
     "indian-pond-heron": ["indian-pond-heron.jpg", "indian-pond-heron-3.jpg"],
     "purple-heron": ["purple-heron.jpg", "purple-heron-2.jpg", "purple-heron-4.jpg"],
-    "pied-bushchat": ["pied-bushchat.jpg", "pied-bushchat-2.jpg", "pied-bushchat-3.jpg",
+    "pied-bushchat": ["pied-bushchat-6.jpg", "pied-bushchat-5.jpg", "pied-bushchat.jpg", "pied-bushchat-7.jpg",
+                      "pied-bushchat-2.jpg", "pied-bushchat-3.jpg",
                       "pied-bushchat-4-crop.jpg", "pied-bushchat-4.jpg"],
     "black-drongo": ["black-drongo-4.jpg",
-                     "black-drongo-5.jpg", "black-drongo-6.jpg", "black-drongo-7.jpg"],
+                     "black-drongo-5.jpg", "black-drongo-6.jpg", "black-drongo-7.jpg", "black-drongo-8.jpg", "black-drongo-9.jpg"],
     "common-myna": "common-myna.jpg",
-    "great-cormorant": ["great-cormorant.jpg", "great-cormorant-2.jpg"],
+    "great-cormorant": ["great-cormorant-2.jpg", "great-cormorant.jpg"],
     "purple-rumped-sunbird": ["purple-rumped-sunbird-3.jpg", "purple-rumped-sunbird-4.jpg"],
 
     # Saul Kere, 17 May 2026 + Valley School / Aadarsh Palm Retreat, 24 May 2026
@@ -62,13 +63,13 @@ PHOTOS = {
     "rose-ringed-parakeet": ["rose-ringed-parakeet.jpg", "rose-ringed-parakeet-2.jpg", "rose-ringed-parakeet-4.jpg"],
     "spotted-dove": ["spotted-dove-2.jpg", "spotted-dove-3.jpg"],
     "oriental-magpie-robin": "oriental-magpie-robin.jpg",
-    "black-winged-kite": ["black-winged-kite.jpg"],
-    "shikra": ["shikra.jpg"],
+    "black-winged-kite": ["black-winged-kite-3-crop.jpg", "black-winged-kite-3.jpg", "black-winged-kite.jpg"],
+    "shikra": ["shikra.jpg", "shikra-4.jpg"],
     "jerdons-bushlark": ["jerdons-bushlark.jpg"],
     "red-vented-bulbul": "red-vented-bulbul.jpg",
 
     # Saul Kere, 22 May 2026 (the wider set)
-    "black-kite": ["black-kite.jpg", "black-kite-4.jpg"],
+    "black-kite": ["black-kite.jpg", "black-kite-4.jpg", "black-kite-5.jpg", "black-kite-6.jpg"],
     "gray-headed-swamphen": ["gray-headed-swamphen-3.jpg", "gray-headed-swamphen.jpg",
                              "gray-headed-swamphen-4.jpg"],
     "red-wattled-lapwing": ["red-wattled-lapwing.jpg", "red-wattled-lapwing-2.jpg", "red-wattled-lapwing-3.jpg"],   # -3 is DSC01839
@@ -108,9 +109,9 @@ PHOTOS = {
     "brahminy-kite": ["brahminy-kite-3.jpg", "brahminy-kite.jpg", "brahminy-kite-2.jpg", "brahminy-kite-4.jpg", "brahminy-kite-5.jpg"],
     "eurasian-coot": ["eurasian-coot-2.jpg", "eurasian-coot-3.jpg"],
     "greater-coucal": ["greater-coucal.jpg"],
-    "medium-egret": ["medium-egret.jpg", "medium-egret-2.jpg"],
+    "medium-egret": ["medium-egret.jpg", "medium-egret-2.jpg", "medium-egret-3.jpg"],
     "asian-openbill": ["asian-openbill.jpg", "asian-openbill-2.jpg", "asian-openbill-3.jpg"],
-    "painted-stork": ["painted-stork-2.jpg"],
+    "painted-stork": ["painted-stork-2.jpg", "painted-stork-3.jpg"],
     "scaly-breasted-munia": "scaly-breasted-munia.jpg",
     "indian-spot-billed-duck": ["indian-spot-billed-duck.jpg", "indian-spot-billed-duck-2.jpg", "indian-spot-billed-duck-3.jpg"],
     "white-breasted-waterhen": ["white-breasted-waterhen.jpg", "white-breasted-waterhen-2.jpg"],
@@ -166,8 +167,8 @@ PHOTOS = {
     # DSC numbers: bronze-winged-jacana 01054 · pied-kingfisher 01124 · chestnut-tailed-starling 01238 · white-naped-woodpecker 01286 · white-naped-woodpecker-2 01318 · white-naped-woodpecker-3 01299 · coppersmith-barbet 01352 · coppersmith-barbet-2 01407 · jungle-myna 01383
     #   western-marsh-harrier 01498 · western-marsh-harrier-2 01494 · western-marsh-harrier-3 01482 · lesser-whistling-duck 01640 · garganey 01647 · northern-shoveler 01623 · northern-shoveler-2 01581
     #   purple-heron-4 01051 · black-drongo-4 01122 · black-drongo-5 01659 · white-breasted-waterhen-2 01134 · white-browed-wagtail-2 01209 · little-grebe-2 01536 · little-grebe-3 01523 · indian-spot-billed-duck-3 01638 · black-kite-4 01616
-    "wood-sandpiper": ["wood-sandpiper.jpg", "wood-sandpiper-2.jpg"],   # DSC01370
-    "ashy-drongo": ["ashy-drongo.jpg", "ashy-drongo-2.jpg"],   # DSC01333; glossy-ibis-3 is DSC01125
+    "wood-sandpiper": ["wood-sandpiper.jpg", "wood-sandpiper-2.jpg", "wood-sandpiper-3.jpg", "wood-sandpiper-4.jpg"],   # DSC01370
+    "ashy-drongo": ["ashy-drongo-2.jpg", "ashy-drongo.jpg"],   # DSC01333; glossy-ibis-3 is DSC01125
     # 27 Dec 2026, Saul Kere: bronze-winged-jacana-2 02219 · indian-golden-oriole 02008 · indian-golden-oriole-2 01985 · blue-tailed-bee-eater 01943 · indian-pond-heron-3 01964 · gray-wagtail 02191 · brown-shrike 02117 · pied-kingfisher-2 02226 · spotted-dove-2 02069 · spotted-dove-3 02096 · gray-heron-2 02111 · black-drongo-6 01861 · purple-rumped-sunbird-4 02220
     "indian-golden-oriole": ["indian-golden-oriole.jpg", "indian-golden-oriole-2.jpg", "indian-golden-oriole-3.jpg"],
     "blue-tailed-bee-eater": ["blue-tailed-bee-eater.jpg", "blue-tailed-bee-eater-2.jpg"],
@@ -182,7 +183,7 @@ PHOTOS = {
     "coppersmith-barbet": ["coppersmith-barbet-crop.jpg", "coppersmith-barbet.jpg", "coppersmith-barbet-2.jpg"],
     "jungle-myna": ["jungle-myna.jpg"],
     "western-marsh-harrier": ["western-marsh-harrier.jpg", "western-marsh-harrier-2.jpg",
-                              "western-marsh-harrier-3.jpg"],
+                              "western-marsh-harrier-3.jpg", "western-marsh-harrier-6.jpg", "western-marsh-harrier-5.jpg"],
     "lesser-whistling-duck": ["lesser-whistling-duck.jpg"],
     "garganey": ["garganey.jpg"],
     "northern-shoveler": ["northern-shoveler.jpg", "northern-shoveler-2.jpg"],
@@ -205,9 +206,30 @@ PHOTOS = {
     "indian-white-eye": ["indian-white-eye-crop.jpg", "indian-white-eye.jpg"],
     "rosy-starling": ["rosy-starling.jpg"],
     "lotens-sunbird": ["lotens-sunbird-crop.jpg", "lotens-sunbird.jpg"],
-    "western-yellow-wagtail": ["western-yellow-wagtail-crop.jpg", "western-yellow-wagtail.jpg"],
+    "western-yellow-wagtail": ["western-yellow-wagtail-crop.jpg", "western-yellow-wagtail.jpg",
+                               "western-yellow-wagtail-2.jpg"],
     "white-wagtail": ["white-wagtail-crop.jpg", "white-wagtail.jpg"],
-    "paddyfield-pipit": ["paddyfield-pipit-crop.jpg", "paddyfield-pipit.jpg"],
+    "paddyfield-pipit": ["paddyfield-pipit-crop.jpg", "paddyfield-pipit.jpg",
+                         "paddyfield-pipit-2.jpg", "paddyfield-pipit-3.jpg"],
+
+    # 2 Jan 2027, Bellandur Kere, from the 162 Krish kept (sandpipers: the sharper neighbours).
+    #   long-tailed-shrike 03035 · long-tailed-shrike-2 03065 · black-kite-5 03128 · black-kite-6 03514 · shikra-4 03074
+    #   medium-egret-3 03081 · painted-stork-3 03103 · booted-warbler 03126 · clamorous-reed-warbler 03139
+    #   common-grasshopper-warbler 03558 · sedge-warbler 03676 · sedge-warbler-2 03678 · paddyfield-warbler 03089 · paddyfield-pipit-2 03175
+    #   paddyfield-pipit-3 03423 · black-drongo-8 03339 · black-drongo-9 03182 · bluethroat 03282 · bluethroat-2 03230
+    #   bluethroat-3 03309 · siberian-stonechat 03608 · siberian-stonechat-2 03530 · pied-bushchat-5 03393 · pied-bushchat-6 03402
+    #   pied-bushchat-7 03375 · western-marsh-harrier-6 03503 · western-marsh-harrier-5 03494 · black-winged-kite-3 03539 · little-ringed-plover 03681
+    #   little-ringed-plover-2 03684 · wood-sandpiper-3 03701 · wood-sandpiper-4 03179 · western-yellow-wagtail-2 03693
+    "long-tailed-shrike": ["long-tailed-shrike.jpg", "long-tailed-shrike-2.jpg"],
+    "booted-warbler": ["booted-warbler-crop.jpg", "booted-warbler.jpg"],
+    "clamorous-reed-warbler": ["clamorous-reed-warbler.jpg"],   # DSC03139. NOT DSC03142: kept off the site for a competition
+    "common-grasshopper-warbler": ["common-grasshopper-warbler.jpg"],
+    "sedge-warbler": ["sedge-warbler-crop.jpg", "sedge-warbler.jpg", "sedge-warbler-3.jpg", "sedge-warbler-2.jpg"],
+    "paddyfield-warbler": ["paddyfield-warbler.jpg"],
+    # vertical main photos at Krish's request: bluethroat-4 03285 · siberian-stonechat-3 03609
+    "bluethroat": ["bluethroat-4.jpg", "bluethroat.jpg", "bluethroat-2.jpg", "bluethroat-3.jpg"],
+    "siberian-stonechat": ["siberian-stonechat-3.jpg", "siberian-stonechat.jpg", "siberian-stonechat-2.jpg"],
+    "little-ringed-plover": ["little-ringed-plover-crop.jpg", "little-ringed-plover.jpg", "little-ringed-plover-2.jpg"],
 
     # "-crop" files are closer crops you okayed (2 Nov) of a photo whose bird was small in the
     # frame; the full photo always follows on the bird's page. Only a main photo or a
@@ -255,6 +277,15 @@ PHOTO_TAGS = {
     "mallard-3.jpg": "male and female",
     "pied-bushchat-2.jpg": "male",
     "pied-bushchat-3.jpg": "female",
+    "pied-bushchat-5.jpg": "female",
+    "pied-bushchat-6.jpg": "female",
+    "pied-bushchat-7.jpg": "female",
+    "bluethroat.jpg": "male",
+    "bluethroat-4.jpg": "male",
+    "siberian-stonechat-3.jpg": "male",
+    "bluethroat-2.jpg": "male",
+    "siberian-stonechat.jpg": "male",
+    "siberian-stonechat-2.jpg": "female",
     "pied-bushchat-4-crop.jpg": "female",
     "pied-bushchat-4.jpg": "female",
     "rose-ringed-parakeet-4.jpg": "male",
@@ -363,6 +394,15 @@ HOME_HIDE_PHOTOS = [
     "black-headed-ibis.jpg", "indian-white-eye.jpg", "lotens-sunbird.jpg",
     "western-yellow-wagtail.jpg", "white-wagtail.jpg", "paddyfield-pipit.jpg",
     "black-winged-stilt-2.jpg",   # the bird is small
+    # 2 Jan: one strong photo per bird; small or similar ones kept to the birds' own pages
+    "bluethroat.jpg", "siberian-stonechat.jpg",
+    "little-ringed-plover.jpg", "little-ringed-plover-2.jpg", "siberian-stonechat-2.jpg",
+    "bluethroat-2.jpg", "bluethroat-3.jpg", "paddyfield-warbler.jpg",
+    "sedge-warbler-2.jpg", "sedge-warbler.jpg", "sedge-warbler-3.jpg", "common-grasshopper-warbler.jpg",
+    "booted-warbler-crop.jpg", "booted-warbler.jpg", "long-tailed-shrike-2.jpg", "black-kite-5.jpg",
+    "medium-egret-3.jpg", "paddyfield-pipit-3.jpg", "black-drongo-9.jpg",
+    "pied-bushchat-5.jpg", "pied-bushchat-7.jpg", "western-marsh-harrier-5.jpg",
+    "black-winged-kite-3.jpg", "wood-sandpiper-3.jpg", "western-yellow-wagtail-2.jpg",
     "mallard-2.jpg",              # the swimming pair; the blue-wing one (-3) stays
 ]
 
@@ -399,12 +439,12 @@ TILE_FOCUS = {
 # front page. (This is per bird, not per photo -- so a bird with one weak photo
 # and one good one is hidden for both.)
 HOME_EXCLUDE = [
-    "black-kite",
+    "rose-ringed-parakeet",      # 2 Jan, Krish
+    "little-ringed-plover",      # 2 Jan, Krish
     "spotted-dove",
     "purple-heron",
     "shikra",
     "jerdons-bushlark",
-    "pied-bushchat",
     "song-sparrow",
     "red-whiskered-bulbul",
     "wood-duck",
